@@ -1,0 +1,996 @@
+
+<!DOCTYPE html>
+<html lang="mr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Leaving Certificate List</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --navy: #171b3b;
+    --bg: #f4f5fb;
+    --text: #252944;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 265px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: linear-gradient(165deg,#171b3b,#252c5b 65%,#34366d);
+    color: white;
+    padding: 25px 17px;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.school-logo {
+    text-align: center;
+    padding: 8px 5px 27px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.logo-icon {
+    width: 66px;
+    height: 66px;
+    margin: auto auto 13px;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#f9c76a,#f08b50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 29px;
+    color: #252750;
+}
+
+.school-logo h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 19px;
+}
+
+.school-logo p {
+    color: #b8c1ed;
+    font-size: 11px;
+    margin-top: 5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.menu-title {
+    color: #858eBD;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin: 29px 0 13px 12px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin-bottom: 6px;
+}
+
+.sidebar li a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 14px;
+    text-decoration: none;
+    color: #c5c9df;
+    border-radius: 11px;
+    font-size: 13px;
+    transition: .25s;
+}
+
+.sidebar li a i {
+    width: 20px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.sidebar li a:hover,
+.sidebar li a.active {
+    background: linear-gradient(100deg,#5659b8,#7778d7);
+    color: white;
+}
+
+.sidebar-logout {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.sidebar-logout a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #ffaaaa;
+    background: rgba(255,90,110,.12);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* MAIN */
+.main-content {
+    margin-left: 265px;
+    padding: 27px 32px;
+}
+
+.topbar {
+    background: black;
+    padding: 16px 22px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    color: white;
+}
+
+.topbar h2 {
+    font-size: 15px;
+}
+
+.topbar p {
+    font-size: 23px;
+    margin-top: 5px;
+}
+
+.page-heading {
+    background: linear-gradient(115deg,#4147a8,#6969d9 55%,#9b70df);
+    color: white;
+    padding: 25px 30px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.page-heading p {
+    font-size: 13px;
+    color: #e9e8ff;
+}
+
+.container {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(35,40,90,.05);
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.list-header h2 {
+    color: #25245e;
+    font-size: 20px;
+}
+
+.add-btn {
+    background: #5146a5;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.count-card {
+    background: #f2f2ff;
+    border: 1px solid #e1e0fa;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    color: #39377c;
+    font-weight: 600;
+}
+
+.count-card span {
+    font-size: 22px;
+    margin-left: 8px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+thead {
+    background: #f1f1fb;
+}
+
+th {
+    padding: 16px 13px;
+    text-align: left;
+    color: #38376f;
+    font-size: 13px;
+}
+
+td {
+    padding: 15px 13px;
+    border-bottom: 1px solid #eeeef5;
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: #fafaff;
+}
+
+.lc-number {
+    font-weight: 700;
+    color: #39377c;
+}
+
+.status {
+    background: #e8f8ed;
+    color: #168344;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.print-btn,
+.delete-btn,
+.edit-btn {
+    color: white;
+    padding: 9px 13px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+}
+
+.print-btn {
+    background: #16834a;
+}
+
+.print-btn:hover {
+    background: #106638;
+}
+
+.edit-btn {
+    background: #5146a5;
+}
+
+.edit-btn:hover {
+    background: #39347f;
+}
+
+.delete-btn {
+    background: #dc3545;
+}
+
+.delete-btn:hover {
+    background: #b52a37;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 55px 20px;
+    color: #777;
+}
+
+.empty-state i {
+    font-size: 45px;
+    color: #aaa9d6;
+    margin-bottom: 15px;
+}
+
+.empty-state h3 {
+    color: #39377c;
+    margin-bottom: 8px;
+}
+
+/* EDIT POPUP */
+.edit-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 16, 43, .72);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.edit-modal.active {
+    display: flex;
+}
+
+.edit-modal-content {
+    width: 100%;
+    max-width: 950px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.25);
+    animation: popupOpen .25s ease;
+}
+
+@keyframes popupOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.edit-modal-header {
+    background: linear-gradient(115deg,#4147a8,#6969d9);
+    color: white;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.edit-modal-header h2 {
+    font-size: 19px;
+}
+
+.close-modal {
+    background: rgba(255,255,255,.18);
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    background: rgba(255,255,255,.3);
+}
+
+.edit-modal form {
+    padding: 25px;
+}
+
+.section-title {
+    color: #39377c;
+    font-size: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #eeeeff;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 22px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field label {
+    font-size: 13px;
+    color: #39377c;
+    font-weight: 600;
+}
+
+.field input {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #dcdced;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    color: #252944;
+    background: white;
+    transition: .2s;
+}
+
+.field input:focus {
+    border-color: #6969d9;
+    box-shadow: 0 0 0 3px rgba(105,105,217,.12);
+}
+
+.field input[readonly] {
+    background: #f1f1f8;
+    color: #777;
+    cursor: not-allowed;
+}
+
+.edit-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #eeeef5;
+}
+
+.cancel-btn,
+.update-btn {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cancel-btn {
+    background: #eeeeF5;
+    color: #444;
+}
+
+.cancel-btn:hover {
+    background: #dedee9;
+}
+
+.update-btn {
+    background: #16834a;
+    color: white;
+}
+
+.update-btn:hover {
+    background: #106638;
+}
+
+@media(max-width: 768px) {
+    .sidebar {
+        left: -265px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .topbar p {
+        font-size: 15px;
+    }
+
+    .container {
+        padding: 18px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .edit-modal {
+        padding: 10px;
+    }
+
+    .edit-modal-content {
+        max-height: 95vh;
+    }
+
+    .edit-modal-header {
+        padding: 16px;
+    }
+
+    .edit-modal-header h2 {
+        font-size: 16px;
+    }
+
+    .edit-modal form {
+        padding: 18px;
+    }
+
+    .edit-modal-actions {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <div class="school-logo">
+        <div class="logo-icon">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h2>Sane Guruji</h2>
+        <p>Vidya Niketan</p>
+    </div>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <ul>
+        <li><a th:href="@{/admin/dashboard}">
+            <i class="fas fa-chart-pie"></i>Dashboard
+        </a></li>
+
+        <li><a th:href="@{/admin/admission}">
+            <i class="fas fa-user-plus"></i>Admissions
+        </a></li>
+
+        <li><a th:href="@{/admin/teachers}">
+            <i class="fas fa-chalkboard-teacher"></i>Teachers
+        </a></li>
+
+        <li><a th:href="@{/academic-years}">
+            <i class="fas fa-school"></i>Classes
+        </a></li>
+
+        <li><a th:href="@{/admin/leaving-certificate}" class="active">
+            <i class="fas fa-file-circle-check"></i>Leaving Certificate
+        </a></li>
+
+        <li><a th:href="@{/fees}">
+            <i class="fas fa-wallet"></i>Fees Management
+        </a></li>
+
+        <li><a th:href="@{/admin/bonafide}">
+            <i class="fas fa-certificate"></i>Bonafide Certificate
+        </a></li>
+
+        <li><a href="#">
+            <i class="fas fa-calendar-days"></i>Timetable
+        </a></li>
+    </ul>
+
+    <p class="menu-title">OTHER</p>
+
+    <div class="sidebar-logout">
+        <a th:href="@{/admin/logout}">
+            <i class="fas fa-right-from-bracket"></i>
+            Logout
+        </a>
+    </div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+  
+
+    <div class="page-heading">
+        <p>
+            तयार झालेले सर्व Leaving Certificates येथे पाहू शकता आणि Print, Edit किंवा Delete करू शकता.
+        </p>
+    </div>
+
+    <div class="container">
+
+        <div class="list-header">
+            <h2>
+                <i class="fas fa-file-circle-check"></i>
+                Leaving Certificate List
+            </h2>
+
+            <a th:href="@{/admin/leaving-certificate/new}" class="add-btn">
+                <i class="fas fa-plus"></i>
+                Create New LC
+            </a>
+        </div>
+
+        <div class="count-card">
+            <i class="fas fa-users"></i>
+            एकूण तयार दाखले :
+            <span th:text="${lcList != null ? lcList.size() : 0}">0</span>
+        </div>
+
+        <!-- LC LIST -->
+        <div class="table-wrapper"
+             th:if="${lcList != null and !lcList.isEmpty()}">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>अ.क्र.</th>
+                        <th>LC Number</th>
+                        <th>GR Number</th>
+                        <th>दाखला दिनांक</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="lc, iter : ${lcList}">
+
+                        <td th:text="${iter.count}">1</td>
+
+                        <td class="lc-number" th:text="${lc.lcNumber}">1</td>
+
+                        <td th:text="${lc.grNo}">GR001</td>
+
+                        <td th:text="${lc.issueDate != null ? #temporals.format(lc.issueDate, 'dd/MM/yyyy') : '-'}">-</td>
+
+                        <td>
+                            <span class="status">Ready</span>
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+
+                                <!-- PRINT -->
+                                <a th:href="@{/admin/leaving-certificate/view/{id}(id=${lc.id},print=true)}"
+                                   class="print-btn">
+                                    <i class="fas fa-print"></i>
+                                    Print
+                                </a>
+
+                                <!-- EDIT -->
+                                <button type="button"
+                                        class="edit-btn"
+                                        th:attr="data-lc-id=${lc.id}">
+                                    <i class="fas fa-edit"></i>
+                                    Edit
+                                </button>
+
+                                <!-- DELETE -->
+                                <form th:action="@{/admin/leaving-certificate/delete/{id}(id=${lc.id})}"
+                                      method="post"
+                                      onsubmit="return confirm('हा Leaving Certificate कायमचा delete करायचा आहे का?');">
+
+                                    <button type="submit" class="delete-btn">
+                                        <i class="fas fa-trash"></i>
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- EDIT POPUP FOR EACH LC -->
+        <div th:each="lc : ${lcList}"
+             class="edit-modal"
+             th:id="${'editModal-' + lc.id}">
+
+            <div class="edit-modal-content">
+
+                <div class="edit-modal-header">
+
+                    <h2>
+                        <i class="fas fa-edit"></i>
+                        Edit Leaving Certificate
+                    </h2>
+
+                    <button type="button"
+                            class="close-modal"
+                            th:attr="data-lc-id=${lc.id}">
+                        <i class="fas fa-times"></i>
+                    </button>
+
+                </div>
+
+                <!-- IMPORTANT: No th:object or th:field here.
+                     These fields bind by their name attributes. -->
+                <form th:action="@{/admin/leaving-certificate/update/{id}(id=${lc.id})}"
+                      method="post">
+
+                    <h3 class="section-title">
+                        दाखल्यासाठी आवश्यक माहिती
+                    </h3>
+
+                    <div class="grid">
+
+                        <!-- GR NUMBER - READ ONLY -->
+                        <div class="field">
+                            <label>GR Number</label>
+                            <input type="text"
+                                   th:value="${lc.grNo}"
+                                   readonly>
+                        </div>
+
+                        <!-- UID -->
+                        <div class="field">
+                            <label>विद्यार्थ्याचा आय.डी.</label>
+                            <input type="text"
+                                   name="uid"
+                                   th:value="${lc.uid}">
+                        </div>
+
+                        <!-- NATIONALITY -->
+                        <div class="field">
+                            <label>राष्ट्रीयत्व</label>
+                            <input type="text"
+                                   name="nationality"
+                                   th:value="${lc.nationality}">
+                        </div>
+
+                        <!-- MOTHER TONGUE -->
+                        <div class="field">
+                            <label>मातृभाषा</label>
+                            <input type="text"
+                                   name="motherTongue"
+                                   th:value="${lc.motherTongue}">
+                        </div>
+
+                        <!-- RELIGION -->
+                        <div class="field">
+                            <label>धर्म</label>
+                            <input type="text"
+                                   name="religion"
+                                   th:value="${lc.religion}">
+                        </div>
+
+                        <!-- CASTE -->
+                        <div class="field">
+                            <label>जात</label>
+                            <input type="text"
+                                   name="caste"
+                                   th:value="${lc.caste}">
+                        </div>
+
+                        <!-- BIRTH TALUKA -->
+                        <div class="field">
+                            <label>जन्म तालुका</label>
+                            <input type="text"
+                                   name="birthTaluka"
+                                   th:value="${lc.birthTaluka}">
+                        </div>
+
+                        <!-- BIRTH DISTRICT -->
+                        <div class="field">
+                            <label>जन्म जिल्हा</label>
+                            <input type="text"
+                                   name="birthDistrict"
+                                   th:value="${lc.birthDistrict}">
+                        </div>
+
+                        <!-- BIRTH STATE -->
+                        <div class="field">
+                            <label>जन्म राज्य</label>
+                            <input type="text"
+                                   name="birthState"
+                                   th:value="${lc.birthState}">
+                        </div>
+
+                        <!-- BIRTH DATE IN WORDS -->
+                        <div class="field">
+                            <label>जन्म दिनांक अक्षरी</label>
+                            <input type="text"
+                                   name="birthDateInWords"
+                                   th:value="${lc.birthDateInWords}">
+                        </div>
+
+                        <!-- PREVIOUS SCHOOL -->
+                        <div class="field">
+                            <label>या पूर्वीची शाळा व इयत्ता</label>
+                            <input type="text"
+                                   name="previousSchool"
+                                   th:value="${lc.previousSchool}">
+                        </div>
+
+                        <!-- ACADEMIC PROGRESS -->
+                        <div class="field">
+                            <label>अभ्यासातील प्रगती</label>
+                            <input type="text"
+                                   name="academicProgress"
+                                   th:value="${lc.academicProgress}">
+                        </div>
+
+                        <!-- CONDUCT -->
+                        <div class="field">
+                            <label>वर्तणूक</label>
+                            <input type="text"
+                                   name="conduct"
+                                   th:value="${lc.conduct}">
+                        </div>
+
+                        <!-- LEAVING DATE -->
+                        <div class="field">
+                            <label>शाळा सोडल्याचा दिनांक</label>
+                            <input type="date"
+                                   name="leavingDate"
+                                   th:value="${lc.leavingDate}">
+                        </div>
+
+                        <!-- LAST STANDARD -->
+                        <div class="field">
+                            <label>कोणत्या इयत्तेत शिकत होता व केव्हापासून</label>
+                            <input type="text"
+                                   name="lastStandard"
+                                   th:value="${lc.lastStandard}">
+                        </div>
+
+                        <!-- LEAVING REASON -->
+                        <div class="field">
+                            <label>शाळा सोडण्याचे कारण</label>
+                            <input type="text"
+                                   name="leavingReason"
+                                   th:value="${lc.leavingReason}">
+                        </div>
+
+                        <!-- REMARKS -->
+                        <div class="field">
+                            <label>शेरा</label>
+                            <input type="text"
+                                   name="remarks"
+                                   th:value="${lc.remarks}">
+                        </div>
+
+                        <!-- ISSUE DATE -->
+                        <div class="field">
+                            <label>दाखला दिनांक</label>
+                            <input type="date"
+                                   name="issueDate"
+                                   th:value="${lc.issueDate}">
+                        </div>
+
+                    </div>
+
+                    <div class="edit-modal-actions">
+
+                        <button type="button"
+                                class="cancel-btn"
+                                th:attr="data-lc-id=${lc.id}">
+                            <i class="fas fa-times"></i>
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="update-btn">
+                            <i class="fas fa-save"></i>
+                            Update LC
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+        <!-- EMPTY LIST -->
+        <div class="empty-state"
+             th:if="${lcList == null or lcList.isEmpty()}">
+
+            <i class="fas fa-file-circle-xmark"></i>
+
+            <h3>अद्याप कोणताही LC तयार केलेला नाही.</h3>
+
+            <p>
+                नवीन Leaving Certificate तयार करण्यासाठी
+                Create New LC वर क्लिक करा.
+            </p>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- POPUP JAVASCRIPT -->
+<script>
+
+/* OPEN POPUP */
+document.querySelectorAll(".edit-btn").forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        const lcId = this.getAttribute("data-lc-id");
+        const modal = document.getElementById("editModal-" + lcId);
+
+        if (modal) {
+            modal.classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+    });
+
+});
+
+
+/* CLOSE POPUP BUTTONS */
+document.querySelectorAll(".close-modal, .cancel-btn").forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        const lcId = this.getAttribute("data-lc-id");
+        const modal = document.getElementById("editModal-" + lcId);
+
+        if (modal) {
+            modal.classList.remove("active");
+            document.body.style.overflow = "";
+        }
+
+    });
+
+});
+
+
+/* CLICK OUTSIDE POPUP TO CLOSE */
+document.querySelectorAll(".edit-modal").forEach(function(modal) {
+
+    modal.addEventListener("click", function(event) {
+
+        if (event.target === modal) {
+            modal.classList.remove("active");
+            document.body.style.overflow = "";
+        }
+
+    });
+
+});
+
+
+/* ESCAPE KEY TO CLOSE */
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        document.querySelectorAll(".edit-modal.active").forEach(function(modal) {
+            modal.classList.remove("active");
+        });
+
+        document.body.style.overflow = "";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

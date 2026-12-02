@@ -1,0 +1,1747 @@
+
+<!DOCTYPE html>
+<html lang="mr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leaving Certificate | Sane Guruji Vidya Niketan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --navy:#171b3b;
+    --bg:#f4f5fb;
+    --text:#252944;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter','Noto Sans Devanagari',sans-serif;
+}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width:265px;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    background:linear-gradient(165deg,#171b3b,#252c5b 65%,#34366d);
+    color:white;
+    padding:25px 17px;
+    z-index:1000;
+    overflow-y:auto;
+}
+
+.school-logo {
+    text-align:center;
+    padding:8px 5px 27px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.logo-icon {
+    width:66px;
+    height:66px;
+    margin:0 auto 13px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#f9c76a,#f08b50);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:29px;
+    color:#252750;
+}
+
+.school-logo h2 {
+    font-family:'Outfit',sans-serif;
+    font-size:19px;
+}
+
+.school-logo p {
+    color:#b8c1ed;
+    font-size:11px;
+    margin-top:5px;
+    letter-spacing:2px;
+}
+
+.menu-title {
+    color:#858ebd;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1.8px;
+    margin:29px 0 13px 12px;
+}
+
+.sidebar ul {
+    list-style:none;
+}
+
+.sidebar li {
+    margin-bottom:6px;
+}
+
+.sidebar li a {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:13px 14px;
+    text-decoration:none;
+    color:#c5c9df;
+    border-radius:11px;
+    font-size:13px;
+}
+
+.sidebar li a i {
+    width:20px;
+    font-size:16px;
+    text-align:center;
+}
+
+.sidebar li a:hover,
+.sidebar li a.active {
+    background:linear-gradient(100deg,#5659b8,#7778d7);
+    color:white;
+}
+
+.sidebar-logout {
+    margin-top:30px;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,.12);
+}
+
+.sidebar-logout a {
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    padding:12px;
+    border-radius:10px;
+    text-decoration:none;
+    color:#ffaaaa;
+    background:rgba(255,90,110,.12);
+    font-size:13px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    margin-left:265px;
+    padding:27px 32px;
+}
+
+/* PAGE HEADING */
+
+.page-heading {
+    background:linear-gradient(115deg,#4147a8,#6969d9 55%,#9b70df);
+    color:white;
+    padding:25px 30px;
+    border-radius:18px;
+    margin-bottom:25px;
+}
+
+.page-heading p {
+    font-size:13px;
+}
+
+/* CONTAINER */
+
+.container {
+    background:white;
+    padding:28px;
+    border-radius:18px;
+    box-shadow:0 5px 25px rgba(35,40,90,.05);
+}
+
+.section-title {
+    margin:25px 0 18px;
+    padding-bottom:10px;
+    border-bottom:2px solid #e8e8f2;
+    color:#25245e;
+    font-size:17px;
+}
+
+/* SEARCH */
+
+.search-box {
+    display:flex;
+    gap:12px;
+    margin-bottom:15px;
+}
+
+input {
+    width:100%;
+    padding:11px 12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    outline:none;
+    background:white;
+    font-size:13px;
+}
+
+input:focus {
+    border-color:#5146a5;
+}
+
+input[readonly] {
+    background:#f5f5fa;
+}
+
+button {
+    padding:12px 22px;
+    border:none;
+    border-radius:8px;
+    background:#5146a5;
+    color:white;
+    cursor:pointer;
+    font-weight:600;
+    white-space:nowrap;
+}
+
+/* FORM GRID */
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:17px;
+}
+
+.field label {
+    display:block;
+    margin-bottom:7px;
+    font-size:13px;
+    font-weight:600;
+    color:#444;
+}
+
+.message {
+    margin:12px 0;
+    font-size:14px;
+}
+
+.success {
+    color:green;
+}
+
+.error {
+    color:red;
+}
+
+/* ACTION BUTTONS */
+
+.action-buttons {
+    display:flex;
+    gap:12px;
+    margin-top:25px;
+    flex-wrap:wrap;
+}
+
+.save-btn {
+    background:#5146a5;
+}
+
+.print-btn {
+    background:#16834a;
+}
+
+.preview-btn {
+    background:#2476b9;
+}
+
+.existing-lc {
+    padding:13px;
+    background:#edf9f0;
+    border:1px solid #b8e4c3;
+    color:#176b31;
+    border-radius:9px;
+    margin:15px 0;
+    display:none;
+}
+
+/* CERTIFICATE */
+
+#certificate {
+    background:white;
+    color:black;
+    font-family:'Noto Sans Devanagari',sans-serif;
+}
+
+.certificate-border {
+    border:1px solid black;
+    padding:18px 22px;
+    font-family:'Noto Sans Devanagari',sans-serif;
+}
+
+.certificate-header {
+    text-align:center;
+    border-bottom:1px solid black;
+    padding-bottom:8px;
+}
+
+.certificate-header .sanstha {
+    font-size:14px;
+    font-weight:600;
+}
+
+.certificate-header h1 {
+    font-size:25px;
+    font-weight:800;
+    margin:2px 0;
+}
+
+.certificate-header .address {
+    font-size:14px;
+}
+
+.recognition {
+    font-size:11px;
+    font-weight:600;
+    margin-top:7px;
+}
+
+.certificate-top {
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    padding:7px 0;
+    border-bottom:1px solid black;
+}
+
+.certificate-title {
+    text-align:center;
+    font-size:21px;
+    font-weight:800;
+    padding:9px 0;
+    border-bottom:1px solid black;
+}
+
+.lc-row {
+    display:flex;
+    align-items:flex-end;
+    gap:8px;
+    min-height:31px;
+    border-bottom:1px dotted #333;
+    padding:4px 0 2px;
+    font-size:12px;
+    line-height:1.6;
+}
+
+.lc-row .lc-label {
+    white-space:nowrap;
+    font-weight:500;
+}
+
+.lc-row .lc-value {
+    flex:1;
+    min-height:18px;
+    font-weight:600;
+    overflow-wrap:anywhere;
+}
+
+.lc-row.multi {
+    gap:14px;
+}
+
+.lc-row.multi > div {
+    display:flex;
+    align-items:flex-end;
+    flex:1;
+    gap:5px;
+    min-width:0;
+}
+
+.lc-row.multi .lc-value {
+    border-bottom:1px dotted #555;
+}
+
+/* DATE BOXES */
+
+.date-boxes {
+    display:flex;
+    gap:5px;
+    align-items:center;
+    padding:4px 0;
+}
+
+.date-boxes span {
+    width:25px;
+    height:25px;
+    border:1px solid black;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    font-size:12px;
+}
+
+/* DECLARATION */
+
+.certificate-declaration {
+    text-align:center;
+    font-size:13px;
+    font-weight:600;
+    margin:30px 0 20px;
+    line-height:1.8;
+}
+
+/* CERTIFICATE DATE */
+
+.certificate-date {
+    display:flex;
+    gap:15px;
+    font-size:12px;
+    margin-top:15px;
+}
+
+.certificate-date div {
+    flex:1;
+    display:flex;
+    gap:5px;
+    align-items:flex-end;
+}
+
+.certificate-date span.value {
+    flex:1;
+    min-height:20px;
+    border-bottom:1px dotted black;
+}
+
+/* FOOTER */
+
+.certificate-footer {
+    display:flex;
+    justify-content:space-between;
+    margin-top:35px;
+    font-size:12px;
+    text-align:center;
+}
+
+.signature {
+    width:30%;
+}
+
+.signature p {
+    border-top:1px solid black;
+    padding-top:7px;
+    margin-top:35px;
+    font-weight:600;
+}
+
+/* EDIT BUTTON */
+
+.edit-btn {
+    background:#e49a21;
+    color:white;
+}
+
+.edit-btn:hover {
+    background:#c9820e;
+}
+
+/* EDIT POPUP */
+
+.edit-modal {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(12,15,40,.65);
+    z-index:5000;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.edit-modal.show {
+    display:flex;
+}
+
+.edit-modal-content {
+    width:100%;
+    max-width:850px;
+    max-height:90vh;
+    overflow-y:auto;
+    background:white;
+    border-radius:16px;
+    padding:25px;
+    box-shadow:0 15px 50px rgba(0,0,0,.25);
+    animation:popupOpen .2s ease;
+}
+
+@keyframes popupOpen {
+    from {
+        opacity:0;
+        transform:translateY(-15px);
+    }
+
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.edit-modal-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    padding-bottom:15px;
+    margin-bottom:20px;
+    border-bottom:1px solid #e5e5ef;
+}
+
+.edit-modal-header h2 {
+    color:#29275e;
+    font-size:20px;
+}
+
+.close-modal {
+    width:38px;
+    height:38px;
+    padding:0;
+    background:#f2f2f7;
+    color:#333;
+    border-radius:50%;
+    font-size:17px;
+}
+
+.close-modal:hover {
+    background:#ffe5e5;
+    color:#d00;
+}
+
+.edit-modal .field input {
+    width:100%;
+}
+
+.edit-modal-actions {
+    display:flex;
+    justify-content:flex-end;
+    gap:12px;
+    margin-top:25px;
+    padding-top:18px;
+    border-top:1px solid #eee;
+}
+
+.cancel-btn {
+    background:#666;
+}
+
+.update-btn {
+    background:#16834a;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px) {
+
+    .sidebar {
+        left:-265px;
+    }
+
+    .sidebar.show {
+        left:0;
+    }
+
+    .main-content {
+        margin-left:0;
+        padding:15px;
+    }
+
+    .grid {
+        grid-template-columns:1fr;
+    }
+
+    .search-box {
+        flex-direction:column;
+    }
+
+    .certificate-border {
+        padding:10px;
+    }
+
+    .edit-modal-content {
+        padding:17px;
+    }
+
+    .edit-modal-header h2 {
+        font-size:17px;
+    }
+
+    .edit-modal-actions {
+        flex-direction:column;
+    }
+
+    .edit-modal-actions button {
+        width:100%;
+    }
+}
+
+/* PRINT */
+
+@media print {
+
+    @page {
+        size:A4 portrait;
+        margin:9mm;
+    }
+
+    html,body {
+        width:100%;
+        margin:0 !important;
+        padding:0 !important;
+        background:white !important;
+        color:black !important;
+    }
+
+    body * {
+        visibility:hidden;
+    }
+
+    #certificate,
+    #certificate * {
+        visibility:visible;
+    }
+
+    .sidebar,
+    .page-heading,
+    .no-print,
+    .edit-modal {
+        display:none !important;
+    }
+
+    .main-content {
+        margin:0 !important;
+        padding:0 !important;
+        width:100% !important;
+    }
+
+    .container {
+        margin:0 !important;
+        padding:0 !important;
+        box-shadow:none !important;
+        border:none !important;
+        border-radius:0 !important;
+    }
+
+    .certificate-date {
+        width:100%;
+        text-align:center;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        margin:15px 0;
+        font-weight:600;
+    }
+
+    .certificate-date .value {
+        margin-left:8px;
+        display:inline-block;
+    }
+
+    #certificate {
+        display:block !important;
+        position:absolute;
+        top:0;
+        left:0;
+        width:100%;
+        margin:0 !important;
+        padding:0 !important;
+        border:none !important;
+        font-family:'Noto Sans Devanagari',sans-serif !important;
+    }
+
+    .certificate-border {
+        border:1px solid black !important;
+        padding:12px 16px !important;
+    }
+
+    .certificate-header h1 {
+        font-size:23px;
+    }
+
+    .lc-row {
+        min-height:27px;
+        font-size:11px;
+        padding:3px 0 1px;
+    }
+
+    .certificate-title {
+        font-size:19px;
+        padding:6px 0;
+    }
+
+    .certificate-declaration {
+        margin:22px 0 16px;
+        font-size:12px;
+    }
+
+    .certificate-footer {
+        margin-top:28px;
+    }
+
+    .signature p {
+        margin-top:30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="school-logo">
+        <div class="logo-icon">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+
+        <h2>Sane Guruji</h2>
+        <p>Vidya Niketan</p>
+    </div>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <ul>
+
+        <li>
+            <a th:href="@{/admin/dashboard}">
+                <i class="fas fa-chart-pie"></i>Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/admin/admission}">
+                <i class="fas fa-user-plus"></i>Admissions
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/admin/teachers}">
+                <i class="fas fa-chalkboard-teacher"></i>Teachers
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/academic-years}">
+                <i class="fas fa-school"></i>Classes
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/admin/leaving-certificate}" class="active">
+                <i class="fas fa-file-circle-check"></i>Leaving Certificate
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/fees}">
+                <i class="fas fa-wallet"></i>Fees Management
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/admin/bonafide}">
+                <i class="fas fa-certificate"></i>Bonafide Certificate
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fas fa-calendar-days"></i>Timetable
+            </a>
+        </li>
+
+    </ul>
+
+    <p class="menu-title">OTHER</p>
+
+    <div class="sidebar-logout">
+        <a th:href="@{/admin/logout}">
+            <i class="fas fa-right-from-bracket"></i> Logout
+        </a>
+    </div>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="main-content">
+
+    <!-- PAGE HEADING -->
+
+    <div class="page-heading no-print">
+        <p>विद्यार्थ्याचा GR Number टाकून Leaving Certificate तयार करा.</p>
+    </div>
+
+
+    <div class="container">
+
+        <h2 class="no-print" th:if="${savedLC != true}">
+            Leaving Certificate तयार करा
+        </h2>
+
+
+        <!-- STUDENT SEARCH -->
+
+        <div class="no-print" th:if="${savedLC != true}">
+
+            <h3 class="section-title">विद्यार्थी शोधा</h3>
+
+            <div class="search-box">
+
+                <input type="text"
+                       id="grNo"
+                       placeholder="विद्यार्थ्याचा GR Number टाका">
+
+                <button type="button" onclick="searchStudent()">
+                    <i class="fas fa-search"></i> Search
+                </button>
+
+            </div>
+
+            <div id="message" class="message"></div>
+
+            <div id="existingLC" class="existing-lc">
+
+                <i class="fas fa-circle-check"></i>
+                या विद्यार्थ्याचा LC आधीच तयार आहे.
+                LC Number: <strong id="existingLcNumber"></strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- STUDENT DETAILS -->
+
+        <div id="studentDetails"
+             class="no-print"
+             th:if="${savedLC != true}"
+             style="display:none;">
+
+            <h3 class="section-title">विद्यार्थ्याची माहिती</h3>
+
+            <div class="grid">
+
+                <div class="field">
+                    <label>GR Number</label>
+                    <input id="studentGrNo" readonly>
+                </div>
+
+                <div class="field">
+                    <label>विद्यार्थ्याचे पूर्ण नाव</label>
+                    <input id="fullName" readonly>
+                </div>
+
+                <div class="field">
+                    <label>वडिलांचे नाव</label>
+                    <input id="fatherName" readonly>
+                </div>
+
+                <div class="field">
+                    <label>आईचे नाव</label>
+                    <input id="motherName" readonly>
+                </div>
+
+                <div class="field">
+                    <label>आधार कार्ड क्रमांक</label>
+                    <input id="adharNo" readonly>
+                </div>
+
+                <div class="field">
+                    <label>जन्म तारीख</label>
+                    <input id="birthDate" readonly>
+                </div>
+
+                <div class="field">
+                    <label>जन्म ठिकाण</label>
+                    <input id="birthplace" readonly>
+                </div>
+
+                <div class="field">
+                    <label>जन्म जिल्हा</label>
+                    <input type="text" id="studentBirthDistrict" readonly>
+                </div>
+
+                <div class="field">
+                    <label>इयत्ता</label>
+                    <input id="studentStandard" readonly>
+                </div>
+
+                <div class="field">
+                    <label>प्रवेश तारीख</label>
+                    <input id="admissionDate" readonly>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- LC FORM -->
+
+        <form id="lcSaveForm"
+              th:if="${savedLC != true}"
+              th:action="@{/admin/leaving-certificate/save}"
+              th:object="${lc}"
+              method="post"
+              style="display:none;">
+
+            <input type="hidden" th:field="*{grNo}" id="lcGrNo">
+
+            <div class="no-print">
+
+                <h3 class="section-title">दाखल्यासाठी आवश्यक माहिती</h3>
+
+                <div class="grid">
+
+                    <div class="field">
+                        <label>विद्यार्थ्याचा आय.डी.</label>
+                        <input th:field="*{uid}" id="uid">
+                    </div>
+
+                    <div class="field">
+                        <label>राष्ट्रीयत्व</label>
+                        <input th:field="*{nationality}" id="nationality">
+                    </div>
+
+                    <div class="field">
+                        <label>मातृभाषा</label>
+                        <input th:field="*{motherTongue}" id="motherTongue">
+                    </div>
+
+                    <div class="field">
+                        <label>धर्म</label>
+                        <input th:field="*{religion}" id="religion">
+                    </div>
+
+                    <div class="field">
+                        <label>जात</label>
+                        <input th:field="*{caste}" id="caste">
+                    </div>
+
+                    <div class="field">
+                        <label>जन्म तालुका</label>
+                        <input th:field="*{birthTaluka}" id="birthTaluka">
+                    </div>
+
+                    <div class="field">
+                        <label>जन्म जिल्हा</label>
+                        <input type="text"
+                               th:field="*{birthDistrict}"
+                               id="birthDistrict"
+                               placeholder="उदा. रायगड">
+                    </div>
+
+                    <div class="field">
+                        <label>जन्म राज्य</label>
+                        <input th:field="*{birthState}" id="birthState">
+                    </div>
+
+                    <div class="field">
+                        <label>जन्म दिनांक अक्षरी</label>
+                        <input th:field="*{birthDateInWords}" id="birthDateInWords">
+                    </div>
+
+                    <div class="field">
+                        <label>या पूर्वीची शाळा व इयत्ता</label>
+                        <input th:field="*{previousSchool}" id="previousSchool">
+                    </div>
+
+                    <div class="field">
+                        <label>अभ्यासातील प्रगती</label>
+                        <input th:field="*{academicProgress}" id="academicProgress">
+                    </div>
+
+                    <div class="field">
+                        <label>वर्तणूक</label>
+                        <input th:field="*{conduct}" id="conduct">
+                    </div>
+
+                    <div class="field">
+                        <label>शाळा सोडल्याचा दिनांक</label>
+                        <input type="date" th:field="*{leavingDate}" id="leavingDate">
+                    </div>
+
+                    <div class="field">
+                        <label>कोणत्या इयत्तेत शिकत होता केव्हापासून</label>
+                        <input th:field="*{lastStandard}" id="lastStandard">
+                    </div>
+
+                    <div class="field">
+                        <label>शाळा सोडण्याचे कारण</label>
+                        <input th:field="*{leavingReason}" id="leavingReason">
+                    </div>
+
+                    <div class="field">
+                        <label>शेरा</label>
+                        <input th:field="*{remarks}" id="remarks">
+                    </div>
+
+                    <div class="field">
+                        <label>दाखला दिनांक</label>
+                        <input type="date" th:field="*{issueDate}" id="issueDate">
+                    </div>
+
+                </div>
+
+
+                <div class="action-buttons">
+
+                    <button type="submit" class="save-btn" id="saveButton">
+                        <i class="fas fa-save"></i> Save Leaving Certificate
+                    </button>
+
+                    <button type="button"
+                            class="preview-btn"
+                            onclick="prepareCertificate()">
+                        <i class="fas fa-eye"></i> Certificate Preview
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+
+        <!-- CERTIFICATE -->
+
+        <div id="certificate"
+             th:style="${savedLC == true} ? 'display:block' : 'display:none'">
+
+            <div class="certificate-border">
+
+                <div class="certificate-header">
+
+                    <div class="sanstha">
+                        श्री. दिनाभाई मोरे शिक्षण संस्थेचे
+                    </div>
+
+                    <h1>साने गुरुजी विद्या निकेतन</h1>
+
+                    <div class="address">
+                        सानेगाव, ता. रोहा, जि. रायगड.
+                    </div>
+
+                </div>
+
+
+                <div class="certificate-top">
+
+                    <div>
+                        LC No.:
+                        <b id="printLcNo"
+                           th:text="${savedLC == true ? lc.lcNumber : 'Save kelyanantar milel'}"></b>
+                    </div>
+
+                    <div>
+                        GR No.:
+                        <b id="printGrNo"
+                           th:text="${savedLC == true ? lc.grNo : ''}"></b>
+                    </div>
+
+                </div>
+
+
+                <div class="certificate-title">
+                    शाळा सोडल्याचे प्रमाणपत्र
+                </div>
+
+
+                <div class="lc-row multi">
+
+                    <div>
+                        <span class="lc-label">विद्यार्थ्याचा आय.डी.</span>
+                        <span class="lc-value"
+                              id="printUid"
+                              th:text="${savedLC == true ? lc.uid : ''}"></span>
+                    </div>
+
+                    <div>
+                        <span class="lc-label">आधार कार्ड क्रमांक</span>
+                        <span class="lc-value"
+                              id="printAdhar"
+                              th:text="${savedLC == true ? student.adharNo : ''}"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="lc-row multi">
+
+                    <div>
+                        <span class="lc-label">विद्यार्थ्याचे संपूर्ण नाव</span>
+                        <span class="lc-value"
+                              id="printCompleteName"
+                              th:text="${savedLC == true ? student.fullName : ''}"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="lc-row multi">
+
+                    <div>
+                        <span class="lc-label">वडिलांचे नाव</span>
+                        <span class="lc-value"
+                              id="printFatherName"
+                              th:text="${savedLC == true ? student.fatherName : ''}"></span>
+                    </div>
+
+                    <div>
+                        <span class="lc-label">आईचे नाव</span>
+                        <span class="lc-value"
+                              id="printMotherName"
+                              th:text="${savedLC == true ? student.motherName : ''}"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="lc-row multi">
+
+                    <div>
+                        <span class="lc-label">राष्ट्रीयत्व</span>
+                        <span class="lc-value"
+                              id="printNationality"
+                              th:text="${savedLC == true ? lc.nationality : ''}"></span>
+                    </div>
+
+                    <div>
+                        <span class="lc-label">मातृभाषा</span>
+                        <span class="lc-value"
+                              id="printMotherTongue"
+                              th:text="${savedLC == true ? lc.motherTongue : ''}"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="lc-row multi">
+
+                    <div>
+                        <span class="lc-label">धर्म</span>
+                        <span class="lc-value"
+                              id="printReligion"
+                              th:text="${savedLC == true ? lc.religion : ''}"></span>
+                    </div>
+
+                    <div>
+                        <span class="lc-label">जात</span>
+                        <span class="lc-value"
+                              id="printCaste"
+                              th:text="${savedLC == true ? lc.caste : ''}"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="lc-row multi">
+
+                    <div>
+                        <span class="lc-label">जन्मस्थळ</span>
+                        <span class="lc-value"
+                              id="printBirthplace"
+                              th:text="${savedLC == true ? student.birthplace : ''}"></span>
+                    </div>
+
+                    <div>
+                        <span class="lc-label">तालुका</span>
+                        <span class="lc-value"
+                              id="printBirthTaluka"
+                              th:text="${savedLC == true ? lc.birthTaluka : ''}"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="lc-row multi">
+
+                    <div>
+                        <span class="lc-label">जिल्हा</span>
+                        <span class="lc-value"
+                              id="printBirthDistrict"
+                              th:text="${savedLC == true ? lc.birthDistrict : ''}"></span>
+                    </div>
+
+                    <div>
+                        <span class="lc-label">राज्य</span>
+                        <span class="lc-value"
+                              id="printBirthState"
+                              th:text="${savedLC == true ? lc.birthState : ''}"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="lc-row">
+
+                    <span class="lc-label">इ. सनाप्रमाणे जन्म दिनांक</span>
+
+                    <div class="date-boxes" id="printBirthDateBoxes">
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+
+                </div>
+
+
+                <div class="lc-row">
+
+                    <span class="lc-label">जन्म दिनांक अक्षरी</span>
+
+                    <span class="lc-value"
+                          id="printBirthDateWords"
+                          th:text="${savedLC == true ? lc.birthDateInWords : ''}"></span>
+
+                </div>
+
+
+                <div class="lc-row">
+
+                    <span class="lc-label">या पूर्वीची शाळा व इयत्ता</span>
+
+                    <span class="lc-value"
+                          id="printPreviousSchool"
+                          th:text="${savedLC == true ? lc.previousSchool : ''}"></span>
+
+                </div>
+
+
+                <div class="lc-row">
+
+                    <span class="lc-label">या शाळेत प्रवेश घेतल्याचा दिनांक</span>
+
+                    <span class="lc-value"
+                          id="printAdmissionDate"
+                          th:text="${savedLC == true and student.admission_Date != null ? #temporals.format(student.admission_Date, 'dd/MM/yyyy') : ''}"></span>
+
+                    <span class="lc-label">इयत्ता</span>
+
+                    <span class="lc-value"
+                          id="printStandard"
+                          th:text="${savedLC == true ? student.standard : ''}"></span>
+
+                </div>
+
+
+                <div class="lc-row">
+
+                    <span class="lc-label">अभ्यासातील प्रगती</span>
+
+                    <span class="lc-value"
+                          id="printProgress"
+                          th:text="${savedLC == true ? lc.academicProgress : ''}"></span>
+
+                </div>
+
+
+                <div class="lc-row">
+
+                    <span class="lc-label">वर्तणूक</span>
+
+                    <span class="lc-value"
+                          id="printConduct"
+                          th:text="${savedLC == true ? lc.conduct : ''}"></span>
+
+                </div>
+
+
+                <div class="lc-row">
+
+                    <span class="lc-label">शाळा सोडल्याचा दिनांक</span>
+
+                    <span class="lc-value"
+                          id="printLeavingDate"
+                          th:text="${savedLC == true and lc.leavingDate != null ? #temporals.format(lc.leavingDate, 'dd/MM/yyyy') : ''}"></span>
+
+                </div>
+
+
+                <div class="lc-row">
+
+                    <span class="lc-label">कोणत्या इयत्तेत शिकत होता व केव्हापासून</span>
+
+                    <span class="lc-value"
+                          id="printLastStandard"
+                          th:text="${savedLC == true ? lc.lastStandard : ''}"></span>
+
+                </div>
+
+
+                <div class="lc-row">
+
+                    <span class="lc-label">शाळा सोडण्याचे कारण</span>
+
+                    <span class="lc-value"
+                          id="printReason"
+                          th:text="${savedLC == true ? lc.leavingReason : ''}"></span>
+
+                </div>
+
+
+                <div class="lc-row">
+
+                    <span class="lc-label">शेरा</span>
+
+                    <span class="lc-value"
+                          id="printRemarks"
+                          th:text="${savedLC == true ? lc.remarks : ''}"></span>
+
+                </div>
+
+
+                <div class="certificate-declaration">
+                    दाखला देण्यात येतो की, वरील माहिती शाळेतील जनरल रजिस्टर प्रमाणे आहे.
+                </div>
+
+
+                <div class="certificate-date">
+
+                    <div>
+                        तारीख :
+
+                        <span class="value"
+                              id="printIssueDate"
+                              th:text="${savedLC == true and lc.issueDate != null ? #temporals.format(lc.issueDate, 'dd-MM-yyyy') : ''}">
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="certificate-footer">
+
+                    <div class="signature">
+                        <p>लिपिक</p>
+                    </div>
+
+                    <div class="signature">
+                        <p>वर्गशिक्षक</p>
+                    </div>
+
+                    <div class="signature">
+                        <p>मुख्याध्यापक</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRINT AND BACK BUTTONS -->
+
+        <div class="action-buttons no-print"
+             id="printActions"
+             style="display:flex !important;">
+
+            <button type="button"
+                    class="print-btn"
+                    onclick="window.print()">
+
+                <i class="fas fa-print"></i>
+                Print Leaving Certificate
+
+            </button>
+
+            <a th:href="@{/admin/leaving-certificate}"
+               style="text-decoration:none;background:#555;color:white;padding:12px 22px;border-radius:8px;">
+
+                Back to LC List
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script th:inline="javascript">
+
+const savedMode = /*[[${savedLC == true}]]*/ false;
+const autoPrint = /*[[${autoPrint == true}]]*/ false;
+
+function getInput(id) {
+
+    const element = document.getElementById(id);
+
+    return element ? element.value.trim() : "";
+
+}
+
+function setText(id, value) {
+
+    const element = document.getElementById(id);
+
+    if (element) {
+        element.innerText = value || "";
+    }
+
+}
+
+function formatDate(dateValue) {
+
+    if (!dateValue) return "";
+
+    const parts = String(dateValue).substring(0, 10).split("-");
+
+    if (parts.length !== 3) return dateValue;
+
+    return parts[2] + "/" + parts[1] + "/" + parts[0];
+
+}
+
+
+/* SEARCH STUDENT */
+
+async function searchStudent() {
+
+    const grNo = getInput("grNo");
+
+    const message = document.getElementById("message");
+    const details = document.getElementById("studentDetails");
+    const form = document.getElementById("lcSaveForm");
+    const existingBox = document.getElementById("existingLC");
+
+    details.style.display = "none";
+    form.style.display = "none";
+    existingBox.style.display = "none";
+
+    document.getElementById("certificate").style.display = "none";
+    document.getElementById("printActions").style.display = "none";
+
+    message.innerText = "";
+
+    if (!grNo) {
+
+        message.innerText = "कृपया GR Number टाका.";
+        message.className = "message error";
+
+        return;
+
+    }
+
+    try {
+
+        const response = await fetch(
+            "/admin/leaving-certificate/search/" + encodeURIComponent(grNo),
+            {
+                method: "GET",
+                headers: {
+                    "Accept": "application/json"
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.error) {
+
+            message.innerText = data.error || "विद्यार्थी सापडला नाही.";
+            message.className = "message error";
+
+            return;
+
+        }
+
+        document.getElementById("studentGrNo").value = data.grNo || "";
+        document.getElementById("fullName").value = data.fullName || "";
+        document.getElementById("fatherName").value = data.fatherName || "";
+        document.getElementById("motherName").value = data.motherName || "";
+        document.getElementById("adharNo").value = data.adharNo || "";
+
+        document.getElementById("birthDate").value =
+            data.birthDate ? String(data.birthDate).substring(0, 10) : "";
+
+        document.getElementById("birthplace").value = data.birthplace || "";
+
+        document.getElementById("studentBirthDistrict").value =
+            data.birthDistrict || "";
+
+        document.getElementById("birthDistrict").value =
+            data.birthDistrict || "";
+
+        document.getElementById("studentStandard").value =
+            data.standard || "";
+
+        document.getElementById("admissionDate").value =
+            data.admissionDate ? String(data.admissionDate).substring(0, 10) : "";
+
+        document.getElementById("lcGrNo").value = data.grNo || "";
+
+        details.style.display = "block";
+
+        if (data.lcExists) {
+
+            existingBox.style.display = "block";
+
+            document.getElementById("existingLcNumber").innerText =
+                data.lcNumber || "उपलब्ध नाही";
+
+            message.innerText = "या विद्यार्थ्याचा LC आधीच तयार आहे.";
+            message.className = "message error";
+
+        } else {
+
+            form.style.display = "block";
+
+            message.innerText =
+                "विद्यार्थ्याची माहिती मिळाली! आता दाखल्यासाठी माहिती भरा.";
+
+            message.className = "message success";
+
+        }
+
+    } catch (error) {
+
+        message.innerText = "माहिती मिळवताना त्रुटी आली. Console तपासा.";
+        message.className = "message error";
+
+        console.error("Student Search Error:", error);
+
+    }
+
+}
+
+
+/* PREPARE CERTIFICATE PREVIEW */
+
+function prepareCertificate() {
+
+    if (!getInput("studentGrNo") || !getInput("lcGrNo")) {
+
+        alert("प्रथम विद्यार्थी शोधा.");
+        return;
+
+    }
+
+    setText("printGrNo", getInput("studentGrNo"));
+    setText("printUid", getInput("uid"));
+    setText("printAdhar", getInput("adharNo"));
+
+    setText("printCompleteName", getInput("fullName"));
+    setText("printFatherName", getInput("fatherName"));
+    setText("printMotherName", getInput("motherName"));
+
+    setText("printNationality", getInput("nationality"));
+    setText("printMotherTongue", getInput("motherTongue"));
+    setText("printReligion", getInput("religion"));
+    setText("printCaste", getInput("caste"));
+
+    setText("printBirthplace", getInput("birthplace"));
+    setText("printBirthTaluka", getInput("birthTaluka"));
+    setText("printBirthDistrict", getInput("birthDistrict"));
+    setText("printBirthState", getInput("birthState"));
+
+    const birthDate = getInput("birthDate");
+
+    const birthDateBoxes =
+        document.getElementById("printBirthDateBoxes");
+
+    birthDateBoxes.innerHTML = "";
+
+    const digits = birthDate
+        ? birthDate.split("-").reverse().join("")
+        : "";
+
+    for (let i = 0; i < 8; i++) {
+
+        const box = document.createElement("span");
+
+        box.innerText = digits[i] || "";
+
+        birthDateBoxes.appendChild(box);
+
+    }
+
+    setText("printBirthDateWords", getInput("birthDateInWords"));
+    setText("printPreviousSchool", getInput("previousSchool"));
+
+    setText("printAdmissionDate", formatDate(getInput("admissionDate")));
+    setText("printStandard", getInput("studentStandard"));
+
+    setText("printProgress", getInput("academicProgress"));
+    setText("printConduct", getInput("conduct"));
+
+    setText("printLeavingDate", formatDate(getInput("leavingDate")));
+
+    setText("printLastStandard", getInput("lastStandard"));
+    setText("printReason", getInput("leavingReason"));
+    setText("printRemarks", getInput("remarks"));
+
+    let issueDate = getInput("issueDate");
+
+    if (!issueDate) {
+
+        const today = new Date();
+
+        issueDate =
+            today.getFullYear() + "-" +
+            String(today.getMonth() + 1).padStart(2, "0") + "-" +
+            String(today.getDate()).padStart(2, "0");
+
+    }
+
+    setText("printIssueDate", formatDate(issueDate));
+
+    document.getElementById("certificate").style.display = "block";
+    document.getElementById("printActions").style.display = "flex";
+
+    document.getElementById("certificate").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+
+/* SAVED LC BIRTH DATE */
+
+function fillSavedBirthDate() {
+
+    const birthDate =
+        /*[[${savedLC == true ? student.birthDate : null}]]*/ null;
+
+    if (!birthDate) return;
+
+    const dateText = String(birthDate).substring(0, 10);
+
+    const parts = dateText.split("-");
+
+    if (parts.length !== 3) return;
+
+    const digits = parts[2] + parts[1] + parts[0];
+
+    const container =
+        document.getElementById("printBirthDateBoxes");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    for (let i = 0; i < 8; i++) {
+
+        const box = document.createElement("span");
+
+        box.innerText = digits[i] || "";
+
+        container.appendChild(box);
+
+    }
+
+}
+
+
+/* EDIT POPUP FUNCTIONS */
+
+function openEditPopup() {
+
+    const modal = document.getElementById("editModal");
+
+    if (modal) {
+
+        modal.classList.add("show");
+        document.body.style.overflow = "hidden";
+
+    }
+
+}
+
+function closeEditPopup() {
+
+    const modal = document.getElementById("editModal");
+
+    if (modal) {
+
+        modal.classList.remove("show");
+        document.body.style.overflow = "";
+
+    }
+
+}
+
+
+/* CLOSE POPUP WHEN CLICKING OUTSIDE */
+
+document.addEventListener("click", function(event) {
+
+    const modal = document.getElementById("editModal");
+
+    if (modal && event.target === modal) {
+
+        closeEditPopup();
+
+    }
+
+});
+
+
+/* CLOSE POPUP WITH ESC KEY */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closeEditPopup();
+
+    }
+
+});
+
+
+/* PAGE LOAD */
+
+window.addEventListener("load", function() {
+
+    if (savedMode) {
+
+        fillSavedBirthDate();
+
+        if (autoPrint) {
+
+            const printCertificate = function() {
+
+                setTimeout(function() {
+                    window.print();
+                }, 700);
+
+            };
+
+            if (document.fonts && document.fonts.ready) {
+
+                document.fonts.ready.then(printCertificate);
+
+            } else {
+
+                printCertificate();
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

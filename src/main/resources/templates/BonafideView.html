@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="mr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bonafide Certificate | Sane Guruji Vidya Niketan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #e9edf2;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    color: #111;
+}
+
+.toolbar {
+    text-align: center;
+    padding: 18px;
+}
+
+.toolbar button,
+.toolbar a {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background: #2563eb;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    margin: 5px;
+}
+
+.toolbar .back {
+    background: #64748b;
+}
+
+.certificate {
+    width: 210mm;
+    height: 297mm;
+    background: white;
+    margin: 15px auto;
+    padding: 14mm 15mm;
+    overflow: hidden;
+}
+
+.certificate-border {
+    border: 2px solid #222;
+    width: 100%;
+    height: 100%;
+    padding: 10mm 9mm;
+    position: relative;
+    overflow: hidden;
+}
+
+.school-header {
+    text-align: center;
+    margin-top: 2mm;
+}
+
+.school-header h2 {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.school-header p {
+    font-size: 17px;
+    margin-top: 4px;
+}
+
+.certificate-title {
+    text-align: center;
+    font-size: 23px;
+    font-weight: 600;
+    margin-top: 25px;
+    text-decoration: underline;
+    text-underline-offset: 7px;
+}
+
+.date-photo-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 18px;
+    min-height: 115px;
+}
+
+.date-section {
+    font-size: 17px;
+    padding-top: 8px;
+}
+
+.student-photo {
+    width: 95px;
+    height: 115px;
+    object-fit: cover;
+    border: 1px solid #222;
+    display: block;
+}
+
+.photo-placeholder {
+    width: 95px;
+    height: 115px;
+    border: 1px solid #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+}
+
+.certificate-content {
+    font-size: 17px;
+    line-height: 2.2;
+    text-align: justify;
+    margin-top: 8px;
+}
+
+.underline-value {
+    display: inline-block;
+    min-width: 100px;
+    border-bottom: 1px dotted #222;
+    text-align: center;
+    padding: 0 5px;
+    font-weight: 600;
+    vertical-align: baseline;
+}
+
+.name-value {
+    min-width: 220px;
+}
+
+.dob-value {
+    min-width: 145px;
+}
+
+.caste-value {
+    min-width: 130px;
+}
+
+.birthplace-value {
+    min-width: 180px;
+}
+
+.gr-value {
+    min-width: 90px;
+}
+
+.blank-line {
+    display: inline-block;
+    min-width: 100px;
+    border-bottom: 1px dotted #222;
+    height: 20px;
+    vertical-align: baseline;
+}
+
+.signature-section {
+    margin-top: 28px;
+    margin-left: auto;
+    width: 45%;
+    font-size: 17px;
+    line-height: 2.8;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.signature-section div {
+    white-space: nowrap;
+}
+
+@page {
+    size: A4 portrait;
+    margin: 0;
+}
+
+@media print {
+
+    html,
+    body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white;
+    }
+
+    .toolbar {
+        display: none !important;
+    }
+
+    .certificate {
+        width: 210mm;
+        height: 297mm;
+        min-height: 0;
+        margin: 0 !important;
+        padding: 14mm 15mm;
+        overflow: hidden;
+        box-shadow: none;
+        page-break-after: avoid;
+        page-break-before: avoid;
+        page-break-inside: avoid;
+        break-after: avoid;
+        break-before: avoid;
+        break-inside: avoid;
+    }
+
+    .certificate-border {
+        height: 100%;
+        min-height: 0;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .date-photo-row,
+    .signature-section {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .certificate-content {
+        page-break-inside: auto;
+    }
+}
+
+@media screen and (max-width: 800px) {
+
+    .certificate {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 15px;
+    }
+
+    .certificate-border {
+        padding: 20px 12px;
+        min-height: 850px;
+        height: auto;
+    }
+
+    .certificate-content {
+        font-size: 14px;
+        line-height: 2.3;
+    }
+
+    .school-header h2 {
+        font-size: 18px;
+    }
+
+    .school-header p {
+        font-size: 14px;
+    }
+
+    .certificate-title {
+        font-size: 20px;
+    }
+
+    .signature-section {
+        font-size: 14px;
+        margin-top: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="toolbar">
+
+    <a th:href="@{/admin/bonafide}" class="back">
+        ← Back
+    </a>
+
+    
+
+</div>
+
+<div class="certificate">
+
+    <div class="certificate-border">
+
+        <!-- SCHOOL HEADER -->
+
+        <div class="school-header">
+
+            <h2>साने गुरुजी विद्या निकेतन सानेगाव</h2>
+
+            <p>तालुका - रोहा, जिल्हा - रायगड.</p>
+
+        </div>
+
+        <!-- CERTIFICATE TITLE -->
+
+        <div class="certificate-title">
+            बोनाफाईड सर्टिफिकेट
+        </div>
+
+        <!-- DATE AND STUDENT PHOTO -->
+
+        <div class="date-photo-row">
+
+            <div class="date-section">
+
+                दिनांक :
+
+                <span class="underline-value"
+                      th:text="${bonafide.issueDate != null ? #temporals.format(bonafide.issueDate,'dd-MM-yyyy') : ''}">
+                </span>
+
+            </div>
+
+            <div>
+
+                <img th:if="${bonafide.photo != null and !#strings.isEmpty(bonafide.photo)}"
+                     th:src="@{${bonafide.photo}}"
+                     class="student-photo"
+                     alt="Student Photo">
+
+                <div th:unless="${bonafide.photo != null and !#strings.isEmpty(bonafide.photo)}"
+                     class="photo-placeholder">
+                    फोटो
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CERTIFICATE CONTENT -->
+
+        <div class="certificate-content">
+
+            दाखला देण्यात येतो की, कुमार / कुमारी
+
+            <span class="underline-value name-value"
+                  th:text="${bonafide.studentName}">
+            </span>
+
+            हा/ ही विद्यार्थी / विद्यार्थिनी आमच्या साने गुरुजी विद्या निकेतन सानेगाव मध्ये दिनांक
+
+            <span class="blank-line"></span>
+
+            पासून
+
+            <span class="blank-line"></span>
+
+            पर्यंत शिक्षण घेत असून तो/ती इयत्ता
+
+          <span class="underline-value"
+      th:text="${studentStandard}">
+</span>
+            मध्ये शिक्षण घेत आहे.
+
+            <br><br>
+
+            त्याची / तिची जन्मतारीख शाळेच्या जनरल रजिस्टर नंबर
+
+            <span class="underline-value gr-value"
+                  th:text="${bonafide.grNo}">
+            </span>
+
+            प्रमाणे अंकी
+
+            <span class="underline-value dob-value"
+                  th:text="${bonafide.birthDate != null ? #temporals.format(bonafide.birthDate,'dd-MM-yyyy') : ''}">
+            </span>
+
+            (अक्षरी
+<span class="underline-value"
+      th:text="${birthDateWords}">
+</span>
+) अशी असून तो / ती जात
+
+            <span class="underline-value caste-value"
+                  th:text="${bonafide.caste}">
+            </span>
+
+            अशी आहे व त्याचे / तिचे जन्मस्थळ
+
+            <span class="underline-value birthplace-value"
+                  th:text="${bonafide.birthplace}">
+            </span>
+
+            हे आहे.
+
+            <br><br>
+
+            त्याची / तिची वर्तणूक चांगली आहे.
+
+            <br><br>
+
+            असा दाखला देण्यात येतो.
+
+        </div>
+
+        <!-- SIGNATURE -->
+
+        <div class="signature-section">
+
+            <div>
+                सही :
+                <span class="blank-line"></span>
+            </div>
+
+            <div>
+                हुद्दा :
+                <span class="blank-line"></span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script th:if="${autoPrint == true}">
+    window.addEventListener("load", function () {
+        setTimeout(function () {
+            window.print();
+        }, 500);
+    });
+</script>
+
+
+</body>
+</html>

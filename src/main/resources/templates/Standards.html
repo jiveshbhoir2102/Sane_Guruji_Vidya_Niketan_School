@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="mr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Standards | Sane Guruji Vidya Niketan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+:root {
+    --navy:#171b3b;
+    --navy2:#222750;
+    --bg:#f4f5fb;
+    --text:#252944;
+    --muted:#8b90a8;
+    --white:#fff;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    width:265px;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    background:linear-gradient(165deg,#171b3b,#252c5b 65%,#34366d);
+    color:white;
+    padding:25px 17px;
+    z-index:1000;
+    overflow-y:auto;
+    transition:.35s;
+}
+
+.school-logo {
+    text-align:center;
+    padding:8px 5px 27px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.logo-icon {
+    width:66px;
+    height:66px;
+    margin:0 auto 13px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#f9c76a,#f08b50);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:29px;
+    color:#252750;
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+.school-logo h2 {
+    font-family:'Outfit',sans-serif;
+    font-size:19px;
+    font-weight:700;
+}
+
+.school-logo p {
+    color:#b8c1ed;
+    font-size:11px;
+    margin-top:5px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.menu-title {
+    color:#858eBD;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1.8px;
+    margin:29px 0 13px 12px;
+}
+
+.sidebar ul {
+    list-style:none;
+}
+
+.sidebar li {
+    margin-bottom:6px;
+}
+
+.sidebar li a {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:13px 14px;
+    text-decoration:none;
+    color:#c5c9df;
+    border-radius:11px;
+    font-size:13px;
+    font-weight:500;
+    transition:.25s;
+}
+
+.sidebar li a i {
+    width:20px;
+    font-size:16px;
+    text-align:center;
+}
+
+.sidebar li a:hover,
+.sidebar li a.active {
+    background:linear-gradient(100deg,#5659b8,#7778d7);
+    color:white;
+    box-shadow:0 6px 18px rgba(95,95,200,.25);
+}
+
+.sidebar-logout {
+    margin-top:30px;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,.12);
+}
+
+.sidebar-logout a {
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:12px;
+    box-sizing:border-box;
+    border-radius:10px;
+    text-decoration:none;
+    color:#ffaaaa;
+    background:rgba(255,90,110,.12);
+    font-size:13px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.sidebar-logout a i {
+    margin:0;
+    font-size:14px;
+}
+
+.sidebar-logout a:hover {
+    background:#e94e68;
+    color:white;
+}
+
+/* ================= MAIN CONTENT ================= */
+
+.main-content {
+    margin-left:265px;
+    padding:27px 32px;
+    min-height:100vh;
+}
+
+/* TOPBAR */
+
+.topbar {
+    background:#fff;
+    padding:18px 24px;
+    border-radius:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 4px 18px rgba(35,40,80,.04);
+    margin-bottom:28px;
+}
+
+.topbar h2 {
+    font-family:'Outfit',sans-serif;
+    font-size:22px;
+    font-weight:700;
+}
+
+.admin-info {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#555b76;
+    font-size:13px;
+    font-weight:600;
+}
+
+.admin-avatar {
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#5659b8,#9293ed);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:15px;
+}
+
+.menu-toggle {
+    display:none;
+    border:none;
+    background:#222750;
+    color:white;
+    width:38px;
+    height:38px;
+    border-radius:9px;
+    cursor:pointer;
+    font-size:17px;
+}
+
+/* ================= PAGE HEADING ================= */
+
+.page-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.heading-left h1 {
+    font-family:'Outfit',sans-serif;
+    font-size:27px;
+    font-weight:800;
+    margin-bottom:7px;
+}
+
+.heading-left p {
+    font-size:13px;
+    color:var(--muted);
+}
+
+.year-label {
+    background:#e9eaff;
+    color:#5559b5;
+    padding:11px 18px;
+    border-radius:10px;
+    font-size:13px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+/* ================= STANDARD CARDS ================= */
+
+.standard-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:25px;
+    margin-top:30px;
+}
+
+.standard-card {
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    min-height:245px;
+    padding:30px 20px;
+    background:#ffffff;
+    border:1px solid #e9eaf4;
+    border-radius:20px;
+    text-align:center;
+    text-decoration:none;
+    color:#252944;
+    box-shadow:0 6px 22px rgba(35,40,80,.06);
+    overflow:hidden;
+    transition:all .3s ease;
+}
+
+.standard-card::before {
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:5px;
+    background:linear-gradient(90deg,#5659b8,#a16ee8);
+}
+
+.standard-card:hover {
+    transform:translateY(-8px);
+    border-color:#bfc0f5;
+    box-shadow:0 15px 35px rgba(75,75,160,.14);
+}
+
+.standard-icon {
+    width:75px;
+    height:75px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:18px;
+    border-radius:22px;
+    background:linear-gradient(135deg,#eeeeff,#dfe0ff);
+    color:#6265bd;
+    font-size:30px;
+    transition:.3s;
+}
+
+.standard-card:hover .standard-icon {
+    background:linear-gradient(135deg,#6265bd,#8587e8);
+    color:white;
+    transform:scale(1.08);
+}
+
+.standard-card h2 {
+    font-family:'Outfit',sans-serif;
+    font-size:30px;
+    font-weight:800;
+    color:#252944;
+    margin-bottom:5px;
+}
+
+.standard-card p {
+    font-size:13px;
+    color:#9296ad;
+    margin-bottom:20px;
+}
+
+.view-btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    padding:11px 20px;
+    border-radius:10px;
+    background:#f0f0ff;
+    color:#6265bd;
+    font-size:12px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.standard-card:hover .view-btn {
+    background:#6265bd;
+    color:white;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    background:white;
+    padding:45px 20px;
+    border-radius:18px;
+    text-align:center;
+    color:#9296ad;
+    margin-top:25px;
+}
+
+.empty-state i {
+    font-size:40px;
+    margin-bottom:15px;
+    color:#b7b9dc;
+}
+
+.empty-state h3 {
+    color:#252944;
+    margin-bottom:8px;
+    font-family:'Outfit',sans-serif;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align:center;
+    color:#a0a4b8;
+    font-size:11px;
+    margin-top:45px;
+    padding:20px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1100px) {
+    .standard-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:768px) {
+
+    .sidebar {
+        left:-265px;
+    }
+
+    .sidebar.show {
+        left:0;
+    }
+
+    .main-content {
+        margin-left:0;
+        padding:15px;
+    }
+
+    .menu-toggle {
+        display:block;
+    }
+
+    .topbar {
+        padding:14px;
+    }
+
+    .topbar h2 {
+        font-size:18px;
+    }
+}
+
+@media(max-width:600px) {
+
+    .standard-grid {
+        grid-template-columns:1fr;
+        gap:18px;
+    }
+
+    .standard-card {
+        min-height:220px;
+    }
+
+    .heading-left h1 {
+        font-size:23px;
+    }
+
+    .year-label {
+        width:100%;
+        justify-content:center;
+    }
+}
+
+@media(max-width:400px) {
+
+    .admin-info span {
+        display:none;
+    }
+
+    .topbar h2 {
+        font-size:16px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="school-logo">
+
+        <div class="logo-icon">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+
+        <h2>Sane Guruji</h2>
+        <p>Vidya Niketan</p>
+
+    </div>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <ul>
+
+        <li>
+            <a th:href="@{/admin/dashboard}">
+                <i class="fas fa-chart-pie"></i>
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/admin/admission}">
+                <i class="fas fa-user-plus"></i>
+                Admissions
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/admin/teachers}">
+                <i class="fas fa-chalkboard-teacher"></i>
+                Teachers
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/academic-years}" class="active">
+                <i class="fas fa-school"></i>
+                Classes
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fas fa-file-circle-check"></i>
+                Leaving Certificate
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fas fa-wallet"></i>
+                Fees Management
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fas fa-certificate"></i>
+                Bonafide Certificate
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fas fa-calendar-days"></i>
+                Timetable
+            </a>
+        </li>
+
+    </ul>
+
+    <p class="menu-title">OTHER</p>
+
+    <div class="sidebar-logout">
+
+        <a th:href="@{/admin/logout}">
+            <i class="fas fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<div class="main-content">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div style="display:flex;align-items:center;gap:13px;">
+
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <h2>Standards Management</h2>
+
+        </div>
+
+        <div class="admin-info">
+
+            <div class="admin-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+
+            <span th:text="${session.admin != null ? session.admin : 'Admin'}">
+                Admin
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- PAGE HEADING -->
+
+    <div class="page-heading">
+
+        <div class="heading-left">
+
+            <h1>
+                <i class="fas fa-school" style="color:#6568c5;"></i>
+                Standards
+            </h1>
+
+            <p>Select a standard to view its student records.</p>
+
+        </div>
+
+        <div class="year-label">
+
+            <i class="fas fa-calendar-alt"></i>
+
+            <span th:text="${academicYear.yearName}">
+                Academic Year
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- STANDARD CARDS -->
+
+    <div class="standard-grid" th:if="${not #lists.isEmpty(standards)}">
+
+        <a th:each="standard : ${standards}"
+           th:href="@{'/academic-years/' + ${academicYear.id} + '/standards/' + ${standard}}"
+           class="standard-card">
+
+            <div class="standard-icon">
+                <i class="fas fa-book-open"></i>
+            </div>
+
+            <h2 th:text="${standard}">5th</h2>
+
+            <p>Standard</p>
+
+            <span class="view-btn">
+                View Students
+                <i class="fas fa-arrow-right"></i>
+            </span>
+
+        </a>
+
+    </div>
+
+    <!-- EMPTY STATE -->
+
+    <div class="empty-state" th:if="${#lists.isEmpty(standards)}">
+
+        <i class="fas fa-school"></i>
+
+        <h3>No Standards Found</h3>
+
+        <p>Standards are currently not available.</p>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        © 2026 Sane Guruji Vidya Niketan. All Rights Reserved.
+    </div>
+
+</div>
+
+<script>
+
+function toggleSidebar() {
+
+    document.getElementById("sidebar").classList.toggle("show");
+
+}
+
+</script>
+
+</body>
+</html>

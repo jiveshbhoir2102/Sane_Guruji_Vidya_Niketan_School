@@ -1,0 +1,1266 @@
+
+<!DOCTYPE html>
+<html lang="mr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>विद्यार्थी यादी | Sane Guruji Vidya Niketan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg,#e0e7ff,#fce7f3,#dbeafe);
+    min-height: 100vh;
+    padding: 30px;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 265px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: linear-gradient(165deg,#171b3b,#252c5b 65%,#34366d);
+    color: white;
+    padding: 25px 17px;
+    z-index: 1000;
+    overflow-y: auto;
+    transition: .35s;
+    font-family: 'Inter', sans-serif;
+}
+
+.school-logo {
+    text-align: center;
+    padding: 8px 5px 27px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.logo-icon {
+    width: 66px;
+    height: 66px;
+    margin: auto auto 13px;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#f9c76a,#f08b50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 29px;
+    color: #252750;
+    box-shadow: 0 8px 25px rgba(240,139,80,.28);
+}
+
+.school-logo h2 {
+    color: white;
+    font-family: 'Outfit',sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.school-logo p {
+    color: #b8c1ed;
+    font-size: 11px;
+    margin-top: 5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.menu-title {
+    color: #858ebd;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin: 29px 0 13px 12px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin-bottom: 6px;
+}
+
+.sidebar li a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 14px;
+    text-decoration: none;
+    color: #c5c9df;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: .25s;
+}
+
+.sidebar li a i {
+    width: 20px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.sidebar li a:hover,
+.sidebar li a.active {
+    background: linear-gradient(100deg,#5659b8,#7778d7);
+    color: white;
+    box-shadow: 0 6px 18px rgba(95,95,200,.25);
+}
+
+.sidebar-logout {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.sidebar-logout a {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #ffaaaa;
+    background: rgba(255,90,110,.12);
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.sidebar-logout a:hover {
+    background: #e94e68;
+    color: white;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: none;
+    width: auto;
+    margin-left: 265px;
+    background: rgba(255,255,255,0.96);
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: 0 15px 45px rgba(71,85,150,0.13);
+}
+
+/* TOP BAR */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+h2 {
+    color: #3730a3;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.page-subtitle {
+    margin-top: 9px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.page-subtitle span {
+    color: #6d28d9;
+    font-weight: 800;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #3730a3;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.add-btn {
+    background: linear-gradient(135deg,#6366f1,#9333ea,#db2777);
+    color: white;
+    padding: 13px 22px;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(124,58,237,0.25);
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* SUCCESS MESSAGE */
+.success {
+    background: linear-gradient(135deg,#dcfce7,#d1fae5);
+    color: #166534;
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border-left: 5px solid #16a34a;
+    font-weight: 600;
+}
+
+/* STUDENT TABLE */
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 15px;
+    border: 1px solid #e0e7ff;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 850px;
+    background: white;
+}
+
+th {
+    background: linear-gradient(135deg,#4338ca,#7c3aed,#a855f7);
+    color: white;
+    padding: 17px 13px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+td {
+    padding: 15px 12px;
+    text-align: center;
+    border-bottom: 1px solid #edf0ff;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+tbody tr {
+    transition: 0.25s;
+}
+
+tbody tr:nth-child(even) {
+    background: #f8f7ff;
+}
+
+tbody tr:hover {
+    background: linear-gradient(90deg,#eef2ff,#fdf2f8);
+}
+
+.student-photo {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #c4b5fd;
+    padding: 2px;
+}
+
+/* ACTION BUTTONS */
+.action {
+    display: inline-block;
+    padding: 9px 13px;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    margin: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+.action:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+}
+
+.view {
+    background: linear-gradient(135deg,#06b6d4,#2563eb);
+}
+
+.edit {
+    background: linear-gradient(135deg,#f59e0b,#ea580c);
+}
+
+.delete {
+    background: linear-gradient(135deg,#f43f5e,#be123c);
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    min-width: 285px;
+}
+
+.action-buttons .action {
+    width: 88px;
+    min-width: 88px;
+    padding: 10px 5px;
+    margin: 0;
+    text-align: center;
+    white-space: nowrap;
+    font-size: 12px;
+    border-radius: 9px;
+}
+
+.action-buttons form {
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* MODALS */
+.modal,
+.edit-modal {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(30,27,75,0.75);
+    backdrop-filter: blur(7px);
+    overflow-y: auto;
+    padding: 25px 12px;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content,
+.edit-modal-content {
+    background: white;
+    width: 95%;
+    max-width: 850px;
+    margin: auto;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+    animation: popup 0.3s ease;
+}
+
+@keyframes popup {
+    from {
+        opacity: 0;
+        transform: translateY(-25px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-header,
+.edit-header {
+    background: linear-gradient(120deg,#312e81,#6d28d9,#db2777);
+    color: white;
+    padding: 23px;
+    text-align: center;
+    position: relative;
+}
+
+.modal-header h2,
+.edit-header h2 {
+    color: white;
+    font-size: 23px;
+}
+
+.close,
+.edit-close {
+    position: absolute;
+    right: 18px;
+    top: 10px;
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+}
+
+/* VIEW PROFILE */
+.profile-section {
+    text-align: center;
+    padding: 28px 15px 22px;
+    background: linear-gradient(135deg,#eef2ff,#fdf2f8);
+}
+
+.profile-section img {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    box-shadow: 0 5px 20px rgba(99,102,241,0.25);
+}
+
+.profile-section h3 {
+    color: #4338ca;
+    margin-top: 13px;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.profile-section p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.details-heading,
+.edit-section {
+    color: #5b21b6;
+    font-size: 17px;
+    margin: 22px 22px 13px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #ddd6fe;
+    font-weight: 800;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding: 0 22px 20px;
+}
+
+.detail-box {
+    background: linear-gradient(135deg,#f8faff,#faf5ff);
+    border: 1px solid #e0e7ff;
+    border-radius: 12px;
+    padding: 15px;
+    overflow-wrap: anywhere;
+    transition: 0.25s;
+}
+
+.detail-box:hover {
+    background: linear-gradient(135deg,#eef2ff,#fce7f3);
+    border-color: #c4b5fd;
+    transform: translateY(-2px);
+}
+
+.detail-box strong {
+    display: block;
+    color: #7c3aed;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.detail-box span {
+    color: #1e293b;
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* STUDENT COUNT */
+.student-count {
+    background: linear-gradient(135deg, #5659b8, #7778d7);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 5px 15px rgba(86, 89, 184, 0.2);
+}
+
+.student-count i {
+    font-size: 18px;
+}
+
+.modal-footer {
+    text-align: center;
+    padding: 18px;
+    border-top: 1px solid #ede9fe;
+    background: #fafaff;
+}
+
+.close-btn {
+    background: linear-gradient(135deg,#4f46e5,#9333ea);
+    color: white;
+    border: none;
+    padding: 11px 30px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* EDIT FORM */
+.edit-form {
+    padding: 22px 25px;
+}
+
+.edit-section {
+    margin: 15px 0;
+}
+
+.edit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.edit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.edit-field label {
+    color: #5b21b6;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.edit-field input,
+.edit-field textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd6fe;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    background: #fafaff;
+    font-family: inherit;
+}
+
+.edit-field input:focus,
+.edit-field textarea:focus {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
+}
+
+.edit-field textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.edit-footer {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    background: #fafaff;
+    border-top: 1px solid #ede9fe;
+}
+
+.update-btn {
+    background: linear-gradient(135deg,#4f46e5,#9333ea);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.cancel-btn {
+    background: #64748b;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.update-btn:hover,
+.cancel-btn:hover,
+.close-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px) {
+    .sidebar {
+        left: -265px;
+    }
+
+    .sidebar.show {
+        left: 0;
+    }
+
+    .container {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    .menu-toggle {
+        display: inline-block;
+    }
+
+    body {
+        padding: 10px;
+    }
+
+    .top-bar {
+        align-items: flex-start;
+    }
+}
+
+@media(max-width:600px) {
+    h2 {
+        font-size: 21px;
+    }
+
+    .details-grid,
+    .edit-grid {
+        grid-template-columns: 1fr;
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .modal-header h2,
+    .edit-header h2 {
+        font-size: 18px;
+    }
+
+    .modal-content,
+    .edit-modal-content {
+        width: 100%;
+    }
+
+    .edit-form {
+        padding: 15px;
+    }
+
+    .edit-field[style] {
+        grid-column: auto !important;
+    }
+
+    .add-btn {
+        padding: 11px 15px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+
+    <div class="school-logo">
+        <div class="logo-icon">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h2>Sane Guruji</h2>
+        <p>Vidya Niketan</p>
+    </div>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <ul>
+        <li>
+            <a th:href="@{/admin/dashboard}">
+                <i class="fas fa-chart-pie"></i>
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/admin/admission}">
+                <i class="fas fa-user-plus"></i>
+                Admissions
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/admin/teachers}">
+                <i class="fas fa-chalkboard-teacher"></i>
+                Teachers
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/academic-years}" class="active">
+                <i class="fas fa-school"></i>
+                Classes
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/admin/leaving-certificate}">
+                <i class="fas fa-file-circle-check"></i>
+                Leaving Certificate
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/fees}">
+                <i class="fas fa-wallet"></i>
+                Fees Management
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/admin/bonafide}">
+                <i class="fas fa-certificate"></i>
+                Bonafide Certificate
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fas fa-calendar-days"></i>
+                Timetable
+            </a>
+        </li>
+    </ul>
+
+    <p class="menu-title">OTHER</p>
+
+    <div class="sidebar-logout">
+        <a th:href="@{/admin/logout}">
+            <i class="fas fa-right-from-bracket"></i>
+            Logout
+        </a>
+    </div>
+</div>
+
+<!-- STUDENT LIST CONTAINER -->
+<div class="container">
+
+    <div class="top-bar">
+        <div class="top-bar-left">
+
+            <button class="menu-toggle" type="button" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div>
+                <h2>विद्यार्थी प्रवेश यादी</h2>
+
+                <p class="page-subtitle">
+                    Academic Year :
+                    <span th:text="${academicYear.yearName}">2026-2027</span>
+
+                    <span style="margin:0 8px;">|</span>
+
+                    इयत्ता :
+                    <span th:text="${standard}">8th</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="student-count">
+            <i class="fas fa-users"></i>
+            एकूण विद्यार्थी :
+            <span th:text="${totalStudents}">0</span>
+        </div>
+    </div>
+
+    <div class="success"
+         th:if="${success}"
+         th:text="${success}">
+    </div>
+
+    <!-- STUDENT TABLE -->
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>अ.क्र.</th>
+                    <th>फोटो</th>
+                    <th>G.R. No.</th>
+                    <th>विद्यार्थ्याचे नाव</th>
+                    <th>वडिलांचे नाव</th>
+                    <th>आईचे नाव</th>
+                    <th>इयत्ता</th>
+                    <th>प्रवेश दिनांक</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="student, iter : ${students}">
+
+                    <td th:text="${iter.count}"></td>
+
+                    <td>
+                        <img th:if="${student.photo != null and !student.photo.isEmpty()}"
+                             th:src="@{${student.photo}}"
+                             class="student-photo"
+                             alt="Student Photo">
+
+                        <span th:if="${student.photo == null or student.photo.isEmpty()}">
+                            फोटो नाही
+                        </span>
+                    </td>
+
+                    <td th:text="${student.GR_No}"></td>
+                    <td th:text="${student.fullName}"></td>
+                    <td th:text="${student.fatherName}"></td>
+                    <td th:text="${student.motherName}"></td>
+                    <td th:text="${student.standard}"></td>
+                    <td th:text="${student.Admission_Date}"></td>
+
+                    <!-- ACTION BUTTONS -->
+                    <td>
+                        <div class="action-buttons">
+
+                            <!-- VIEW BUTTON -->
+                            <button type="button"
+                                    class="action view"
+                                    th:data-photo="${student.photo}"
+                                    th:data-name="${student.fullName}"
+                                    th:data-gr="${student.GR_No}"
+                                    th:data-father="${student.fatherName}"
+                                    th:data-mother="${student.motherName}"
+                                    th:data-birth="${student.birthDate}"
+                                    th:data-age="${student.age}"
+                                    th:data-birthplace="${student.birthplace}"
+                                    th:data-standard="${student.standard}"
+                                    th:data-admission="${student.Admission_Date}"
+                                    th:data-pen="${student.PEN_No}"
+                                    th:data-aadhaar="${student.adharNo}"
+                                    th:data-address="${student.address}"
+                                    onclick="viewStudent(this)">
+                                View
+                            </button>
+
+                            <!-- EDIT BUTTON -->
+                            <button type="button"
+                                    class="action edit"
+                                    th:data-id="${student.studentid}"
+                                    th:data-name="${student.fullName}"
+                                    th:data-gr="${student.GR_No}"
+                                    th:data-father="${student.fatherName}"
+                                    th:data-mother="${student.motherName}"
+                                    th:data-birth="${student.birthDate}"
+                                    th:data-age="${student.age}"
+                                    th:data-birthplace="${student.birthplace}"
+                                    th:data-standard="${student.standard}"
+                                    th:data-admission="${student.Admission_Date}"
+                                    th:data-pen="${student.PEN_No}"
+                                    th:data-aadhaar="${student.adharNo}"
+                                    th:data-address="${student.address}"
+                                    onclick="openEditPopup(this)">
+                                Edit
+                            </button>
+
+                            <!-- DELETE BUTTON -->
+                            <form th:action="@{/admin/admission/delete/{id}(id=${student.studentid})}"
+                                  method="post">
+
+                                <input type="hidden"
+                                       th:name="${_csrf.parameterName}"
+                                       th:value="${_csrf.token}">
+
+                                <button type="submit"
+                                        class="action delete"
+                                        onclick="return confirm('तुम्हाला हा विद्यार्थी Delete करायचा आहे का?')">
+                                    Delete
+                                </button>
+                            </form>
+
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- EMPTY TABLE -->
+                <tr th:if="${#lists.isEmpty(students)}">
+                    <td colspan="9" class="empty">
+                        या इयत्तेमध्ये अद्याप कोणत्याही विद्यार्थ्याची नोंद केलेली नाही.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- VIEW DETAILS POPUP -->
+<div id="studentDetailsModal" class="modal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>विद्यार्थ्याची संपूर्ण माहिती</h2>
+            <button type="button" class="close" onclick="closeStudentModal()">
+                &times;
+            </button>
+        </div>
+
+        <div class="profile-section">
+            <img id="viewPhoto"
+                 src=""
+                 alt="विद्यार्थ्याचा फोटो"
+                 style="display:none;">
+
+            <h3 id="viewName">-</h3>
+
+            <p>
+                G.R. क्रमांक :
+                <strong id="viewGR">-</strong>
+            </p>
+        </div>
+
+        <h3 class="details-heading">वैयक्तिक माहिती</h3>
+
+        <div class="details-grid">
+            <div class="detail-box">
+                <strong>जन्मतारीख</strong>
+                <span id="viewBirth">-</span>
+            </div>
+
+            <div class="detail-box">
+                <strong>वय</strong>
+                <span id="viewAge">-</span>
+            </div>
+
+            <div class="detail-box">
+                <strong>जन्मस्थळ</strong>
+                <span id="viewBirthplace">-</span>
+            </div>
+
+            <div class="detail-box">
+                <strong>आधार क्रमांक</strong>
+                <span id="viewAadhaar">-</span>
+            </div>
+        </div>
+
+        <h3 class="details-heading">कौटुंबिक माहिती</h3>
+
+        <div class="details-grid">
+            <div class="detail-box">
+                <strong>वडिलांचे नाव</strong>
+                <span id="viewFather">-</span>
+            </div>
+
+            <div class="detail-box">
+                <strong>आईचे नाव</strong>
+                <span id="viewMother">-</span>
+            </div>
+        </div>
+
+        <h3 class="details-heading">शैक्षणिक माहिती</h3>
+
+        <div class="details-grid">
+            <div class="detail-box">
+                <strong>इयत्ता</strong>
+                <span id="viewStandard">-</span>
+            </div>
+
+            <div class="detail-box">
+                <strong>प्रवेश दिनांक</strong>
+                <span id="viewAdmission">-</span>
+            </div>
+
+            <div class="detail-box">
+                <strong>PEN क्रमांक</strong>
+                <span id="viewPEN">-</span>
+            </div>
+        </div>
+
+        <h3 class="details-heading">पत्त्याची माहिती</h3>
+
+        <div class="details-grid">
+            <div class="detail-box full-width">
+                <strong>संपूर्ण पत्ता</strong>
+                <span id="viewAddress">-</span>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button"
+                    class="close-btn"
+                    onclick="closeStudentModal()">
+                बंद करा
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- EDIT STUDENT POPUP -->
+<div id="editStudentModal" class="edit-modal">
+    <div class="edit-modal-content">
+
+        <div class="edit-header">
+            <h2>विद्यार्थी माहिती Edit करा</h2>
+
+            <button type="button"
+                    class="edit-close"
+                    onclick="closeEditPopup()">
+                &times;
+            </button>
+        </div>
+
+        <form id="editStudentForm"
+              method="post"
+              enctype="multipart/form-data">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <div class="edit-form">
+
+                <h3 class="edit-section">वैयक्तिक माहिती</h3>
+
+                <div class="edit-grid">
+                    <div class="edit-field">
+                        <label>विद्यार्थ्याचे नाव</label>
+                        <input type="text" name="fullName" id="editName" required>
+                    </div>
+
+                    <div class="edit-field">
+                        <label>G.R. No.</label>
+                        <input type="text" name="GR_No" id="editGR" required>
+                    </div>
+
+                    <div class="edit-field">
+                        <label>जन्मतारीख</label>
+                        <input type="date" name="birthDate" id="editBirth">
+                    </div>
+
+                    <div class="edit-field">
+                        <label>वय</label>
+                        <input type="number" name="age" id="editAge">
+                    </div>
+
+                    <div class="edit-field">
+                        <label>जन्मस्थळ</label>
+                        <input type="text" name="birthplace" id="editBirthplace">
+                    </div>
+
+                    <div class="edit-field">
+                        <label>आधार क्रमांक</label>
+                        <input type="text" name="adharNo" id="editAadhaar">
+                    </div>
+                </div>
+
+                <h3 class="edit-section">कौटुंबिक माहिती</h3>
+
+                <div class="edit-grid">
+                    <div class="edit-field">
+                        <label>वडिलांचे नाव</label>
+                        <input type="text" name="fatherName" id="editFather">
+                    </div>
+
+                    <div class="edit-field">
+                        <label>आईचे नाव</label>
+                        <input type="text" name="motherName" id="editMother">
+                    </div>
+                </div>
+
+                <h3 class="edit-section">शैक्षणिक माहिती</h3>
+
+                <div class="edit-grid">
+                    <div class="edit-field">
+                        <label>इयत्ता</label>
+                        <input type="text" name="standard" id="editStandard">
+                    </div>
+
+                    <div class="edit-field">
+                        <label>प्रवेश दिनांक</label>
+                        <input type="date" name="Admission_Date" id="editAdmission">
+                    </div>
+
+                    <div class="edit-field">
+                        <label>PEN क्रमांक</label>
+                        <input type="text" name="PEN_No" id="editPEN">
+                    </div>
+                </div>
+
+                <h3 class="edit-section">पत्त्याची माहिती</h3>
+
+                <div class="edit-grid">
+                    <div class="edit-field full-width">
+                        <label>संपूर्ण पत्ता</label>
+                        <textarea name="address" id="editAddress"></textarea>
+                    </div>
+
+                    <div class="edit-field full-width">
+                        <label>नवीन फोटो (ऐच्छिक)</label>
+                        <input type="file"
+                               name="photoFile"
+                               accept="image/jpeg,image/png">
+                    </div>
+                </div>
+            </div>
+
+            <div class="edit-footer">
+                <button type="submit" class="update-btn">
+                    Update Information
+                </button>
+
+                <button type="button"
+                        class="cancel-btn"
+                        onclick="closeEditPopup()">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+
+/* SIDEBAR TOGGLE */
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("show");
+}
+
+/* VIEW STUDENT DETAILS */
+function viewStudent(button) {
+
+    try {
+        const data = button.dataset;
+
+        document.getElementById("viewName").innerText = data.name || "-";
+        document.getElementById("viewGR").innerText = data.gr || "-";
+        document.getElementById("viewFather").innerText = data.father || "-";
+        document.getElementById("viewMother").innerText = data.mother || "-";
+        document.getElementById("viewBirth").innerText = data.birth || "-";
+        document.getElementById("viewAge").innerText = data.age || "-";
+        document.getElementById("viewBirthplace").innerText = data.birthplace || "-";
+        document.getElementById("viewStandard").innerText = data.standard || "-";
+        document.getElementById("viewAdmission").innerText = data.admission || "-";
+        document.getElementById("viewPEN").innerText = data.pen || "-";
+        document.getElementById("viewAddress").innerText = data.address || "-";
+
+        let aadhaar = data.aadhaar || "-";
+
+        if (aadhaar !== "-" && aadhaar.length >= 4) {
+            aadhaar = "XXXX-XXXX-" + aadhaar.slice(-4);
+        }
+
+        document.getElementById("viewAadhaar").innerText = aadhaar;
+
+        const photo = document.getElementById("viewPhoto");
+
+        if (data.photo && data.photo.trim() !== "") {
+            photo.src = data.photo;
+            photo.style.display = "inline-block";
+        } else {
+            photo.removeAttribute("src");
+            photo.style.display = "none";
+        }
+
+        document.getElementById("studentDetailsModal").style.display = "flex";
+        document.body.style.overflow = "hidden";
+
+    } catch(error) {
+        console.error(error);
+        alert("विद्यार्थ्याची माहिती दाखवताना समस्या आली.");
+    }
+}
+
+/* CLOSE VIEW POPUP */
+function closeStudentModal() {
+    document.getElementById("studentDetailsModal").style.display = "none";
+    document.body.style.overflow = "auto";
+}
+
+/* OPEN EDIT POPUP - UPDATED ID HANDLING */
+function openEditPopup(button) {
+
+    const data = button.dataset;
+
+    console.log("Student ID:", data.id);
+
+    if (!data.id || data.id.trim() === "" || data.id === "null") {
+        alert("Student ID मिळाली नाही. कृपया पुन्हा प्रयत्न करा.");
+        console.error("Student ID missing:", data);
+        return;
+    }
+
+    document.getElementById("editName").value = data.name || "";
+    document.getElementById("editGR").value = data.gr || "";
+    document.getElementById("editFather").value = data.father || "";
+    document.getElementById("editMother").value = data.mother || "";
+    document.getElementById("editBirth").value = data.birth || "";
+    document.getElementById("editAge").value = data.age || "";
+    document.getElementById("editBirthplace").value = data.birthplace || "";
+    document.getElementById("editStandard").value = data.standard || "";
+    document.getElementById("editAdmission").value = data.admission || "";
+    document.getElementById("editPEN").value = data.pen || "";
+    document.getElementById("editAadhaar").value = data.aadhaar || "";
+    document.getElementById("editAddress").value = data.address || "";
+
+    document.getElementById("editStudentForm").action =
+        "/admin/admission/update/" + encodeURIComponent(data.id);
+
+    document.getElementById("editStudentModal").style.display = "flex";
+    document.body.style.overflow = "hidden";
+}
+
+/* CLOSE EDIT POPUP */
+function closeEditPopup() {
+    document.getElementById("editStudentModal").style.display = "none";
+    document.body.style.overflow = "auto";
+}
+
+/* CLICK OUTSIDE TO CLOSE */
+window.addEventListener("click", function(event) {
+
+    const viewModal = document.getElementById("studentDetailsModal");
+    const editModal = document.getElementById("editStudentModal");
+
+    if (event.target === viewModal) {
+        closeStudentModal();
+    }
+
+    if (event.target === editModal) {
+        closeEditPopup();
+    }
+});
+
+/* ESCAPE KEY */
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeStudentModal();
+        closeEditPopup();
+    }
+});
+
+</script>
+
+</body>
+</html>

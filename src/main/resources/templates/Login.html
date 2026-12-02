@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | Sane Guruji Vidya Niketan</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 45px 7%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(8, 25, 55, 0.28),
+                    rgba(8, 25, 55, 0.05)
+                ),
+                url("/images/sane-guruji_school.jpeg");
+
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        /* LOGIN CARD */
+        .login-card {
+            width: 430px;
+            max-width: 100%;
+            padding: 42px 38px;
+
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 25px;
+
+            box-shadow:
+                0 25px 65px rgba(0, 0, 0, 0.28),
+                0 5px 20px rgba(0, 0, 0, 0.10);
+
+            position: relative;
+            overflow: hidden;
+
+            animation: cardAppear 0.8s ease;
+        }
+
+        .login-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 7px;
+
+            background: linear-gradient(
+                90deg,
+                #063576,
+                #1687e8,
+                #65d5ff
+            );
+        }
+
+        /* LOGO */
+        .logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .logo-icon {
+            width: 82px;
+            height: 82px;
+            margin: 0 auto 17px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 23px;
+
+            background: linear-gradient(
+                135deg,
+                #1687e8,
+                #073576
+            );
+
+            color: white;
+            font-size: 35px;
+
+            box-shadow: 0 12px 28px rgba(18, 104, 201, 0.30);
+        }
+
+        .logo h2 {
+            color: #12366b;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .logo p {
+            color: #71829a;
+            font-size: 12px;
+            margin-top: 7px;
+            font-weight: 500;
+        }
+
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 27px;
+        }
+
+        .welcome-text h3 {
+            color: #1c3152;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .welcome-text p {
+            color: #8492a7;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* INPUT */
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 9px;
+            color: #253b5b;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-box .left-icon {
+            position: absolute;
+            top: 50%;
+            left: 17px;
+            transform: translateY(-50%);
+
+            color: #8295b0;
+            font-size: 15px;
+        }
+
+        .input-box input {
+            width: 100%;
+            height: 55px;
+
+            padding: 0 48px;
+
+            background: #f5f8fd;
+            border: 1.5px solid #dce5f0;
+            border-radius: 12px;
+
+            outline: none;
+            font-size: 13px;
+            color: #18375f;
+
+            transition: 0.3s;
+        }
+
+        .input-box input:focus {
+            border-color: #1471d4;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(20, 113, 212, 0.10);
+        }
+
+        .input-box input::placeholder {
+            color: #9aa9bb;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 17px;
+            top: 50%;
+            transform: translateY(-50%);
+
+            color: #8295b0;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .toggle-password:hover {
+            color: #1471d4;
+        }
+
+        /* ERROR */
+        .error-message {
+            padding: 12px;
+            margin-bottom: 20px;
+
+            color: #c62828;
+            background: #fff0f0;
+            border: 1px solid #ffd2d2;
+            border-radius: 10px;
+
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* BUTTON */
+        .login-btn {
+            width: 100%;
+            height: 55px;
+            margin-top: 9px;
+
+            border: none;
+            border-radius: 12px;
+
+            background: linear-gradient(
+                135deg,
+                #1687e8,
+                #063576
+            );
+
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            box-shadow: 0 9px 22px rgba(7, 70, 145, 0.25);
+            transition: 0.3s;
+        }
+
+        .login-btn i {
+            margin-left: 9px;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px rgba(7, 70, 145, 0.32);
+        }
+
+        .login-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        .login-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* FOOTER */
+        .login-footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 17px;
+            border-top: 1px solid #e9edf4;
+
+            color: #929eaf;
+            font-size: 10px;
+        }
+
+        .login-footer i {
+            color: #1687e8;
+            margin-right: 4px;
+        }
+
+        /* ANIMATION */
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateX(-35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 650px) {
+            body {
+                justify-content: center;
+                padding: 22px;
+
+                background-position: center;
+                background-attachment: scroll;
+            }
+
+            .login-card {
+                width: 100%;
+                max-width: 390px;
+                padding: 33px 25px;
+            }
+
+            .logo h2 {
+                font-size: 23px;
+            }
+        }
+
+        @media(max-height: 650px) and (min-width: 651px) {
+            body {
+                padding-top: 20px;
+                padding-bottom: 20px;
+            }
+
+            .login-card {
+                padding-top: 28px;
+                padding-bottom: 28px;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+    
+   
+<link rel="manifest" href="/manifest.json">
+
+<meta name="theme-color" content="#142b55">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SGVN School">
+
+<link rel="icon" type="image/png" href="/Icons/Sane Guruji School Emblem.png">
+<link rel="apple-touch-icon" href="/Icons/Sane Guruji School Emblem.png">
+    
+    
+    
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <!-- LOGO -->
+        <div class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <h2>School Login</h2>
+
+            <p>Sane Guruji Vidya Niketan</p>
+
+        </div>
+
+        <!-- WELCOME -->
+        <div class="welcome-text">
+            <h3>Welcome Back!</h3>
+            <p>Please login to access your admin dashboard.</p>
+        </div>
+
+        <!-- ERROR MESSAGE -->
+        <div th:if="${error}"
+             class="error-message"
+             th:text="${error}">
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form th:action="@{/admin/login}" method="post">
+
+            <!-- CSRF TOKEN -->
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <!-- USERNAME -->
+            <div class="input-group">
+
+                <label for="username">Username</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-user left-icon"></i>
+
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           placeholder="Enter Username"
+                           autocomplete="username"
+                           required>
+
+                </div>
+
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="input-group">
+
+                <label for="password">Password</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock left-icon"></i>
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Enter Password"
+                           autocomplete="current-password"
+                           required>
+
+                    <i class="fa-solid fa-eye toggle-password"
+                       id="togglePassword"></i>
+
+                </div>
+
+            </div>
+
+            <!-- LOGIN BUTTON -->
+            <button type="submit" class="login-btn">
+
+                Login
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+        </form>
+
+        <!-- FOOTER -->
+        <div class="login-footer">
+            <i class="fa-solid fa-shield-halved"></i>
+            Secure Admin Login
+        </div>
+
+    </div>
+
+    <!-- SHOW / HIDE PASSWORD -->
+    <script>
+
+        const password = document.getElementById("password");
+        const toggle = document.getElementById("togglePassword");
+
+        toggle.addEventListener("click", function () {
+
+            if (password.type === "password") {
+
+                password.type = "text";
+
+                toggle.classList.remove("fa-eye");
+                toggle.classList.add("fa-eye-slash");
+
+            } else {
+
+                password.type = "password";
+
+                toggle.classList.remove("fa-eye-slash");
+                toggle.classList.add("fa-eye");
+
+            }
+
+        });
+
+    </script>
+    
+    
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js")
+            .then(function (registration) {
+                console.log("PWA Service Worker Registered!", registration);
+            })
+            .catch(function (error) {
+                console.log("Service Worker Registration Failed:", error);
+            });
+    });
+}
+</script>
+    
+    
+
+</body>
+</html>

@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="mr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>शिक्षकांची संपूर्ण माहिती | Sane Guruji Vidya Niketan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --navy: #171b3b;
+    --navy2: #222750;
+    --bg: #f4f5fb;
+    --text: #1b1f3b;
+    --muted: #646b8c;
+    --white: #fff;
+    --grad-primary: linear-gradient(135deg, #4f46e5 0%, #9333ea 50%, #ec4899 100%);
+    --grad-hero: linear-gradient(125deg, #2e1065 0%, #6d28d9 38%, #db2777 75%, #f97316 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    background:
+        radial-gradient(circle at 8% 10%, rgba(139, 92, 246, 0.22), transparent 38%),
+        radial-gradient(circle at 92% 12%, rgba(236, 72, 153, 0.20), transparent 36%),
+        radial-gradient(circle at 85% 88%, rgba(14, 165, 233, 0.20), transparent 40%),
+        radial-gradient(circle at 15% 88%, rgba(249, 115, 22, 0.16), transparent 38%),
+        linear-gradient(135deg, #eef2ff 0%, #fdf2f8 48%, #e0f2fe 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    width: 265px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: linear-gradient(165deg,#171b3b,#252c5b 65%,#34366d);
+    color: white;
+    padding: 25px 17px;
+    z-index: 1000;
+    overflow-y: auto;
+    transition: .35s;
+    font-family: 'Inter',sans-serif;
+}
+
+.school-logo {
+    text-align: center;
+    padding: 8px 5px 27px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.logo-icon {
+    width: 66px;
+    height: 66px;
+    margin: auto auto 13px;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#f9c76a,#f08b50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 29px;
+    color: #252750;
+    box-shadow: 0 8px 25px rgba(240,139,80,.28);
+}
+
+.school-logo h2 {
+    font-family: 'Outfit',sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.school-logo p {
+    color: #b8c1ed;
+    font-size: 11px;
+    margin-top: 5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.menu-title {
+    color: #858eBD;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin: 29px 0 13px 12px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin-bottom: 6px;
+}
+
+.sidebar li a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 14px;
+    text-decoration: none;
+    color: #c5c9df;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: .25s;
+}
+
+.sidebar li a i {
+    width: 20px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.sidebar li a:hover,
+.sidebar li a.active {
+    background: linear-gradient(100deg,#5659b8,#7778d7);
+    color: white;
+    box-shadow: 0 6px 18px rgba(95,95,200,.25);
+}
+
+.sidebar-logout {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.12);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 15px 10px;
+}
+
+.sidebar-logout a {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #ffaaaa;
+    background: rgba(255,90,110,.12);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    transition: .3s;
+}
+
+.sidebar-logout a i {
+    margin: 0;
+    font-size: 14px;
+}
+
+.sidebar-logout a:hover {
+    background: #e94e68;
+    color: white;
+}
+
+/* ================= MAIN CONTENT ================= */
+
+.main-content {
+    margin-left: 265px;
+    padding: 28px 34px;
+    min-height: 100vh;
+}
+
+/* ================= TOPBAR ================= */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(250,245,255,0.88));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    padding: 16px 24px;
+    border-radius: 22px;
+    margin-bottom: 26px;
+    border: 1.5px solid rgba(168, 85, 247, 0.22);
+    box-shadow: 0 12px 32px rgba(124, 58, 237, 0.10);
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.topbar h2 {
+    font-family: 'Baloo 2', 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    background: linear-gradient(120deg, #4338ca, #9333ea, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.3;
+}
+
+.topbar p {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+    font-weight: 500;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(236,72,153,0.12));
+    padding: 7px 16px 7px 8px;
+    border-radius: 16px;
+    border: 1px solid rgba(168, 85, 247, 0.25);
+}
+
+.profile-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: var(--grad-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+    box-shadow: 0 6px 16px rgba(147, 51, 234, 0.35);
+}
+
+.admin-profile h4 {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1b1f3b;
+}
+
+.admin-profile span {
+    font-size: 11px;
+    color: #9333ea;
+    font-weight: 700;
+}
+
+.menu-toggle {
+    display: none;
+    background: var(--grad-primary);
+    border: none;
+    color: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    font-size: 19px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(147, 51, 234, 0.3);
+}
+
+/* ================= CONTAINER ================= */
+
+.container {
+    max-width: 1140px;
+    margin: auto;
+}
+
+/* ================= PROFILE HERO ================= */
+
+.profile-hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--grad-hero);
+    border-radius: 28px;
+    padding: 36px 40px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    box-shadow: 0 22px 48px rgba(147, 51, 234, 0.32);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    margin-bottom: 26px;
+}
+
+.profile-hero::before {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    right: -40px;
+    top: -130px;
+    background: radial-gradient(circle, rgba(255,255,255,0.28), rgba(255,255,255,0.02) 70%);
+}
+
+.profile-hero::after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    right: 18%;
+    bottom: -130px;
+    background: radial-gradient(circle, rgba(253,224,71,0.35), transparent 70%);
+}
+
+.profile-photo {
+    width: 154px;
+    height: 154px;
+    flex-shrink: 0;
+    border: 4px solid rgba(255, 255, 255, 0.85);
+    border-radius: 26px;
+    object-fit: cover;
+    background: white;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 14px 34px rgba(15, 10, 45, 0.35);
+}
+
+.profile-info {
+    position: relative;
+    z-index: 1;
+}
+
+.profile-info .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    margin-bottom: 12px;
+}
+
+.profile-info h1 {
+    font-family: 'Baloo 2', 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 14px;
+    letter-spacing: 0.3px;
+    text-shadow: 0 4px 18px rgba(15, 10, 45, 0.35);
+}
+
+.hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 9px 17px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.4;
+}
+
+.hero-badge i {
+    color: #fde047;
+    font-size: 14px;
+}
+
+/* ================= ACTION BUTTONS ================= */
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.btn {
+    border: none;
+    padding: 13px 24px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    cursor: pointer;
+    transition: all .3s cubic-bezier(.22,1,.36,1);
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    filter: brightness(1.06);
+}
+
+.btn-back {
+    background: linear-gradient(135deg, #0284c7, #2563eb, #4f46e5);
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+}
+
+.btn-edit {
+    background: linear-gradient(135deg, #9333ea, #db2777, #f97316);
+    box-shadow: 0 10px 24px rgba(219, 39, 119, 0.30);
+}
+
+/* ================= SECTION CARDS ================= */
+
+.section-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 26px;
+    padding: 28px 30px;
+    margin-bottom: 26px;
+    backdrop-filter: blur(16px);
+    transition: all .3s ease;
+}
+
+.section-card.theme-purple {
+    background: linear-gradient(135deg, rgba(243, 232, 255, 0.90), rgba(252, 231, 243, 0.88), rgba(238, 242, 255, 0.92));
+    border: 1.5px solid rgba(168, 85, 247, 0.28);
+    box-shadow: 0 16px 38px rgba(147, 51, 234, 0.12);
+}
+
+.section-card.theme-blue {
+    background: linear-gradient(135deg, rgba(224, 242, 254, 0.90), rgba(204, 251, 241, 0.85), rgba(238, 242, 255, 0.92));
+    border: 1.5px solid rgba(14, 165, 233, 0.28);
+    box-shadow: 0 16px 38px rgba(2, 132, 199, 0.12);
+}
+
+.section-card.theme-pink {
+    background: linear-gradient(135deg, rgba(255, 228, 230, 0.90), rgba(254, 243, 199, 0.85), rgba(252, 231, 243, 0.92));
+    border: 1.5px solid rgba(244, 63, 94, 0.28);
+    box-shadow: 0 16px 38px rgba(225, 29, 72, 0.12);
+}
+
+.section-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 7px;
+}
+
+.theme-purple::before {
+    background: linear-gradient(90deg, #4f46e5, #9333ea, #ec4899);
+}
+
+.theme-blue::before {
+    background: linear-gradient(90deg, #0284c7, #06b6d4, #10b981);
+}
+
+.theme-pink::before {
+    background: linear-gradient(90deg, #e11d48, #f97316, #eab308);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1.5px dashed rgba(126, 34, 206, 0.2);
+    margin-bottom: 22px;
+}
+
+.heading-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.purple {
+    background: linear-gradient(135deg, #4f46e5, #9333ea, #ec4899);
+    box-shadow: 0 8px 20px rgba(147, 51, 234, 0.32);
+}
+
+.blue {
+    background: linear-gradient(135deg, #0284c7, #06b6d4, #0d9488);
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.32);
+}
+
+.pink {
+    background: linear-gradient(135deg, #e11d48, #f97316, #f59e0b);
+    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.32);
+}
+
+.section-heading h3 {
+    font-family: 'Baloo 2', 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #1b1f3b;
+    line-height: 1.35;
+}
+
+.section-heading p {
+    color: #525878;
+    font-size: 12.5px;
+    margin-top: 2px;
+    font-weight: 600;
+}
+
+/* ================= FULL GRADIENT DETAIL CARDS ================= */
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.detail-item {
+    position: relative;
+    overflow: hidden;
+    padding: 20px 22px;
+    border-radius: 20px;
+    color: #ffffff;
+    transition: all .32s cubic-bezier(.22,1,.36,1);
+    min-width: 0;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.detail-item::after {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    right: -25px;
+    bottom: -45px;
+    pointer-events: none;
+}
+
+.detail-item:hover {
+    transform: translateY(-5px) scale(1.015);
+    filter: brightness(1.05);
+}
+
+/* 6 Vibrant Gradient Card Variations */
+.grad-1 {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #c026d3 100%);
+    box-shadow: 0 12px 26px rgba(124, 58, 237, 0.28);
+}
+
+.grad-2 {
+    background: linear-gradient(135deg, #db2777 0%, #e11d48 55%, #f43f5e 100%);
+    box-shadow: 0 12px 26px rgba(225, 29, 72, 0.28);
+}
+
+.grad-3 {
+    background: linear-gradient(135deg, #0284c7 0%, #06b6d4 55%, #0d9488 100%);
+    box-shadow: 0 12px 26px rgba(2, 132, 199, 0.28);
+}
+
+.grad-4 {
+    background: linear-gradient(135deg, #ea580c 0%, #f59e0b 55%, #db2777 100%);
+    box-shadow: 0 12px 26px rgba(234, 88, 12, 0.28);
+}
+
+.grad-5 {
+    background: linear-gradient(135deg, #059669 0%, #10b981 55%, #0284c7 100%);
+    box-shadow: 0 12px 26px rgba(5, 150, 105, 0.28);
+}
+
+.grad-6 {
+    background: linear-gradient(135deg, #6d28d9 0%, #4338ca 55%, #2563eb 100%);
+    box-shadow: 0 12px 26px rgba(67, 56, 202, 0.28);
+}
+
+.detail-label {
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.90);
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.45;
+    position: relative;
+    z-index: 1;
+}
+
+.detail-label i {
+    color: #ffffff;
+    font-size: 14px;
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.detail-value {
+    font-size: 16.5px;
+    color: #ffffff;
+    font-weight: 800;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    padding-left: 40px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 8px rgba(15, 10, 45, 0.2);
+}
+
+.footer {
+    text-align: center;
+    color: #646b8c;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 20px 0 10px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width: 768px) {
+    .sidebar {
+        left: -265px;
+    }
+
+    .sidebar.show {
+        left: 0;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    .menu-toggle {
+        display: grid;
+        place-items: center;
+    }
+
+    .topbar {
+        padding: 14px 16px;
+    }
+
+    .topbar h2 {
+        font-size: 20px;
+    }
+
+    .admin-profile {
+        padding: 4px;
+        background: transparent;
+        border: none;
+    }
+
+    .admin-profile h4,
+    .admin-profile span {
+        display: none;
+    }
+
+    .profile-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 28px 20px;
+    }
+
+    .profile-photo {
+        width: 130px;
+        height: 130px;
+    }
+
+    .profile-info h1 {
+        font-size: 27px;
+    }
+
+    .hero-badges {
+        justify-content: center;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-card {
+        padding: 22px 18px;
+    }
+
+    .actions {
+        align-items: stretch;
+    }
+
+    .btn {
+        flex: 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+    <div class="sidebar" id="sidebar">
+
+        <div class="school-logo">
+            <div class="logo-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h2>Sane Guruji</h2>
+            <p>Vidya Niketan</p>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <ul>
+            <li>
+                <a th:href="@{/admin/dashboard}">
+                    <i class="fas fa-chart-pie"></i>
+                    Dashboard
+                </a>
+            </li>
+
+             <li><a href="#"><i class="fas fa-user-plus"></i>Admissions</a></li>
+        <li><a th:href="@{/admin/teachers}">
+    <i class="fas fa-chalkboard-teacher"></i>
+    Teachers
+</a></li>
+        <li><a href="#"><i class="fas fa-id-card"></i> ID Management</a></li>
+        <li><a href="#"><i class="fas fa-school"></i>Classes</a></li>
+        <li><a href="#"><i class="fas fa-file-circle-check"></i>Leaving Certificate</a></li>
+        <li><a th:href="@{/fees}"><i class="fas fa-wallet"></i>Fees Management</a></li>
+        <li><a href="#"><i class="fas fa-certificate"></i>Bonafide Certificate</a></li>
+        <li><a href="#"><i class="fas fa-calendar-days"></i>Timetable</a></li>
+    </ul>
+
+    <p class="menu-title">OTHER</p>
+
+   
+
+
+<p class="menu-title"></p>
+    <div class="sidebar-logout">
+        <a th:href="@{/admin/logout}">
+            <i class="fas fa-right-from-bracket"></i>
+            Logout
+        </a>
+    </div>
+</div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>शिक्षकांची संपूर्ण माहिती</h2>
+                    <p>शिक्षकांचे वैयक्तिक आणि व्यावसायिक तपशील</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="admin-profile">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <h4 th:text="${adminName} ?: 'Administrator'">Administrator</h4>
+                        <span>School Administrator</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="container">
+
+            <!-- PROFILE HERO -->
+            <section class="profile-hero">
+
+                <img class="profile-photo"
+                     th:src="${teacher.photo != null and !teacher.photo.isEmpty() ? teacher.photo : 'https://placehold.co/200x200/e9e7ff/6255c8?text=Teacher'}"
+                     th:alt="${teacher.fullName}"
+                     onerror="this.onerror=null;this.src='https://placehold.co/200x200/e9e7ff/6255c8?text=Teacher';">
+
+                <div class="profile-info">
+
+                    <span class="tag">
+                        <i class="fas fa-user-check"></i>
+                        शिक्षक प्रोफाइल
+                    </span>
+
+                    <h1 th:text="${teacher.fullName}">शिक्षकांचे नाव</h1>
+
+                    <div class="hero-badges">
+                        <div class="hero-badge">
+                            <i class="fas fa-briefcase"></i>
+                            <span th:text="${teacher.designation != null and !teacher.designation.isEmpty() ? teacher.designation : 'पदनाम उपलब्ध नाही'}"></span>
+                        </div>
+
+                        <div class="hero-badge">
+                            <i class="fas fa-phone-alt"></i>
+                            <span th:text="${teacher.mobileNumber != null and !teacher.mobileNumber.isEmpty() ? teacher.mobileNumber : 'मोबाईल नंबर उपलब्ध नाही'}"></span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ACTION BUTTONS -->
+            <div class="actions">
+
+                <a th:href="@{/admin/teachers}" class="btn btn-back">
+                    <i class="fas fa-arrow-left"></i>
+                    शिक्षक यादी
+                </a>
+
+                <a th:href="@{/admin/teachers}" class="btn btn-edit">
+                    <i class="fas fa-users"></i>
+                    सर्व शिक्षक
+                </a>
+
+            </div>
+
+            <!-- PERSONAL DETAILS -->
+            <section class="section-card theme-purple">
+
+                <div class="section-heading">
+
+                    <div class="heading-icon purple">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h3>वैयक्तिक माहिती</h3>
+                        <p>शिक्षकांचे वैयक्तिक तपशील</p>
+                    </div>
+
+                </div>
+
+                <div class="details-grid">
+
+                    <div class="detail-item grad-1">
+                        <div class="detail-label">
+                            <i class="fas fa-user"></i>
+                            पूर्ण नाव
+                        </div>
+                        <div class="detail-value" th:text="${teacher.fullName}">-</div>
+                    </div>
+
+                    <div class="detail-item grad-2">
+                        <div class="detail-label">
+                            <i class="fas fa-calendar"></i>
+                            जन्मतारीख
+                        </div>
+                        <div class="detail-value"
+                             th:text="${teacher.birthDate != null ? #temporals.format(teacher.birthDate, 'dd-MM-yyyy') : 'उपलब्ध नाही'}">-</div>
+                    </div>
+
+                    <div class="detail-item grad-4">
+                        <div class="detail-label">
+                            <i class="fas fa-tint"></i>
+                            रक्तगट
+                        </div>
+                        <div class="detail-value"
+                             th:text="${teacher.bloodGroup != null and !teacher.bloodGroup.isEmpty() ? teacher.bloodGroup : 'उपलब्ध नाही'}">-</div>
+                    </div>
+
+                    <div class="detail-item grad-5">
+                        <div class="detail-label">
+                            <i class="fas fa-phone"></i>
+                            मोबाईल नंबर
+                        </div>
+                        <div class="detail-value"
+                             th:text="${teacher.mobileNumber != null and !teacher.mobileNumber.isEmpty() ? teacher.mobileNumber : 'उपलब्ध नाही'}">-</div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- PROFESSIONAL DETAILS -->
+            <section class="section-card theme-blue">
+
+                <div class="section-heading">
+
+                    <div class="heading-icon blue">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+
+                    <div>
+                        <h3>नोकरीविषयक माहिती</h3>
+                        <p>शाळेतील नियुक्ती आणि सेवेसंबंधी तपशील</p>
+                    </div>
+
+                </div>
+
+                <div class="details-grid">
+
+                    <div class="detail-item grad-3">
+                        <div class="detail-label">
+                            <i class="fas fa-id-badge"></i>
+                            पदनाम
+                        </div>
+                        <div class="detail-value"
+                             th:text="${teacher.designation != null and !teacher.designation.isEmpty() ? teacher.designation : 'उपलब्ध नाही'}">-</div>
+                    </div>
+
+                    <div class="detail-item grad-2">
+                        <div class="detail-label">
+                            <i class="fas fa-graduation-cap"></i>
+                            शैक्षणिक पात्रता
+                        </div>
+                        <div class="detail-value"
+                             th:text="${teacher.education != null and !teacher.education.isEmpty() ? teacher.education : 'उपलब्ध नाही'}">-</div>
+                    </div>
+
+                    <div class="detail-item grad-6">
+                        <div class="detail-label">
+                            <i class="fas fa-calendar-plus"></i>
+                            रुजू झाल्याची तारीख
+                        </div>
+                        <div class="detail-value"
+                             th:text="${teacher.joiningDate != null ? #temporals.format(teacher.joiningDate, 'dd-MM-yyyy') : 'उपलब्ध नाही'}">-</div>
+                    </div>
+
+                    <div class="detail-item grad-4">
+                        <div class="detail-label">
+                            <i class="fas fa-calendar-minus"></i>
+                            निवृत्ती तारीख
+                        </div>
+                        <div class="detail-value"
+                             th:text="${teacher.retirementDate != null ? #temporals.format(teacher.retirementDate, 'dd-MM-yyyy') : 'उपलब्ध नाही'}">-</div>
+                    </div>
+
+                    <div class="detail-item grad-1">
+                        <div class="detail-label">
+                            <i class="fas fa-id-card"></i>
+                            शालार्थ ID
+                        </div>
+                        <div class="detail-value"
+                             th:text="${teacher.shalarthId != null and !teacher.shalarthId.isEmpty() ? teacher.shalarthId : 'उपलब्ध नाही'}">-</div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- DOCUMENT DETAILS -->
+            <section class="section-card theme-pink">
+
+                <div class="section-heading">
+
+                    <div class="heading-icon pink">
+                        <i class="fas fa-file-shield"></i>
+                    </div>
+
+                    <div>
+                        <h3>ओळखपत्राची माहिती</h3>
+                        <p>शिक्षकांचे गोपनीय ओळखपत्र तपशील</p>
+                    </div>
+
+                </div>
+
+                <div class="details-grid">
+
+                    <div class="detail-item grad-2">
+                        <div class="detail-label">
+                            <i class="fas fa-address-card"></i>
+                            आधार क्रमांक
+                        </div>
+                        <div class="detail-value"
+                             th:text="${teacher.aadhaarNumber != null and !teacher.aadhaarNumber.isEmpty() ? teacher.aadhaarNumber : 'उपलब्ध नाही'}">-</div>
+                    </div>
+
+                    <div class="detail-item grad-5">
+                        <div class="detail-label">
+                            <i class="fas fa-id-card"></i>
+                            PAN क्रमांक
+                        </div>
+                        <div class="detail-value"
+                             th:text="${teacher.panNumber != null and !teacher.panNumber.isEmpty() ? teacher.panNumber : 'उपलब्ध नाही'}">-</div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div class="footer">
+                © 2026 Sane Guruji Vidya Niketan, Sanegaon. All Rights Reserved.
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("sidebar").classList.toggle("show");
+        }
+    </script>
+
+</body>
+</html>

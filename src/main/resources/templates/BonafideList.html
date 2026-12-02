@@ -1,0 +1,1303 @@
+
+<!DOCTYPE html>
+<html lang="mr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bonafide Certificate | Sane Guruji Vidya Niketan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --navy:#171b3b;
+    --bg:#f4f5fb;
+    --text:#252944;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family:'Inter','Noto Sans Devanagari',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width:265px;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    background:linear-gradient(165deg,#171b3b,#252c5b 65%,#34366d);
+    color:white;
+    padding:25px 17px;
+    z-index:1000;
+    overflow-y:auto;
+    transition:.35s;
+}
+
+.school-logo {
+    text-align:center;
+    padding:8px 5px 27px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.logo-icon {
+    width:66px;
+    height:66px;
+    margin:0 auto 13px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#f9c76a,#f08b50);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:29px;
+    color:#252750;
+}
+
+.school-logo h2 {
+    font-family:'Outfit',sans-serif;
+    font-size:19px;
+    font-weight:700;
+}
+
+.school-logo p {
+    color:#b8c1ed;
+    font-size:11px;
+    margin-top:5px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.menu-title {
+    color:#858ebd;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1.8px;
+    margin:29px 0 13px 12px;
+}
+
+.sidebar ul {
+    list-style:none;
+}
+
+.sidebar li {
+    margin-bottom:6px;
+}
+
+.sidebar li a {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:13px 14px;
+    text-decoration:none;
+    color:#c5c9df;
+    border-radius:11px;
+    font-size:13px;
+    font-weight:500;
+    transition:.25s;
+}
+
+.sidebar li a i {
+    width:20px;
+    font-size:16px;
+    text-align:center;
+}
+
+.sidebar li a:hover,
+.sidebar li a.active {
+    background:linear-gradient(100deg,#5659b8,#7778d7);
+    color:white;
+}
+
+.sidebar-logout {
+    margin-top:30px;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,.12);
+    display:flex;
+    justify-content:center;
+}
+
+.sidebar-logout a {
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:12px;
+    border-radius:10px;
+    text-decoration:none;
+    color:#ffaaaa;
+    background:rgba(255,90,110,.12);
+    font-size:13px;
+    font-weight:600;
+}
+
+/* MAIN */
+
+.main-content {
+    margin-left:265px;
+    padding:27px 32px;
+}
+
+/* HEADER */
+
+.page-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:22px;
+}
+
+.page-header h2 {
+    font-family:'Outfit',sans-serif;
+    font-size:25px;
+    font-weight:800;
+}
+
+.page-header p {
+    color:#718096;
+    font-size:13px;
+    margin-top:5px;
+}
+
+/* BUTTONS */
+
+.btn {
+    border:none;
+    padding:10px 16px;
+    border-radius:7px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:13px;
+    display:inline-flex;
+    gap:7px;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    white-space:nowrap;
+}
+
+.btn-primary {background:#2563eb;color:white;}
+.btn-success {background:#16a34a;color:white;}
+.btn-warning {background:#f59e0b;color:white;}
+.btn-danger {background:#dc2626;color:white;}
+.btn-secondary {background:#64748b;color:white;}
+
+.btn:hover {
+    filter:brightness(.92);
+}
+
+.btn:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+/* CARD */
+
+.card {
+    background:white;
+    border-radius:12px;
+    padding:23px;
+    margin-bottom:25px;
+    box-shadow:0 4px 18px rgba(0,0,0,.05);
+}
+
+.card h3 {
+    font-size:18px;
+    margin-bottom:20px;
+}
+
+/* FORM */
+
+.form-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+}
+
+.form-group label {
+    display:block;
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:7px;
+}
+
+.form-group input {
+    width:100%;
+    padding:11px;
+    border:1px solid #dce3ed;
+    border-radius:7px;
+    outline:none;
+    font-size:14px;
+    font-family:inherit;
+}
+
+.form-group input:focus {
+    border-color:#2563eb;
+}
+
+.form-group input[readonly] {
+    background:#f8fafc;
+    color:#475569;
+}
+
+.photo-box {
+    width:115px;
+    height:135px;
+    border:1px dashed #aab7c8;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    color:#94a3b8;
+    margin-top:10px;
+    background:#f8fafc;
+}
+
+.photo-box img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.form-actions {
+    margin-top:20px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+/* TABLE */
+
+.table-wrap {
+    width:100%;
+    overflow-x:auto;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    min-width:850px;
+}
+
+th,td {
+    padding:13px 12px;
+    border-bottom:1px solid #e8edf4;
+    text-align:left;
+    font-size:13px;
+}
+
+th {
+    background:#f8fafc;
+    color:#475569;
+    font-weight:700;
+}
+
+tbody tr:hover {
+    background:#fafbff;
+}
+
+/* ACTION BUTTONS */
+
+.actions {
+    display:flex;
+    gap:6px;
+    align-items:center;
+    flex-wrap:nowrap;
+    min-width:165px;
+}
+
+.actions .btn {
+    padding:8px 10px;
+    min-width:34px;
+    flex-shrink:0;
+}
+
+.actions form {
+    margin:0;
+    padding:0;
+    display:inline-flex;
+    flex-shrink:0;
+}
+
+/* MODAL */
+
+.modal {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,.6);
+    z-index:2000;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+}
+
+.modal-content {
+    background:white;
+    width:650px;
+    max-width:100%;
+    max-height:90vh;
+    overflow-y:auto;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:0 15px 50px rgba(0,0,0,.2);
+}
+
+.modal-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.modal-header h3 {
+    font-size:19px;
+}
+
+.close {
+    border:none;
+    background:none;
+    font-size:25px;
+    cursor:pointer;
+    color:#64748b;
+}
+
+/* ALERT */
+
+.alert {
+    display:none;
+    padding:12px;
+    border-radius:7px;
+    margin-top:15px;
+    font-size:13px;
+}
+
+.alert.error {
+    background:#fee2e2;
+    color:#b91c1c;
+}
+
+.bottom-footer {
+    text-align:center;
+    color:#9a9db0;
+    font-size:11px;
+    margin-top:30px;
+    padding:18px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1150px) {
+    .form-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:768px) {
+    .sidebar {
+        left:-265px;
+    }
+
+    .sidebar.show {
+        left:0;
+    }
+
+    .main-content {
+        margin-left:0;
+        padding:15px;
+    }
+
+    .form-grid {
+        grid-template-columns:1fr;
+    }
+
+    .page-header h2 {
+        font-size:20px;
+    }
+
+    .card {
+        padding:17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="school-logo">
+        <div class="logo-icon">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h2>Sane Guruji</h2>
+        <p>Vidya Niketan</p>
+    </div>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <ul>
+        <li>
+            <a th:href="@{/admin/dashboard}">
+                <i class="fas fa-chart-pie"></i>Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/admin/admission}">
+                <i class="fas fa-user-plus"></i>Admissions
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/admin/teachers}">
+                <i class="fas fa-chalkboard-teacher"></i>Teachers
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/academic-years}">
+                <i class="fas fa-school"></i>Classes
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/admin/leaving-certificate}">
+                <i class="fas fa-file-circle-check"></i>Leaving Certificate
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/fees}">
+                <i class="fas fa-wallet"></i>Fees Management
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/admin/bonafide}" class="active">
+                <i class="fas fa-certificate"></i>Bonafide Certificate
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/admin/timetable}">
+                <i class="fas fa-calendar-days"></i>Timetable
+            </a>
+        </li>
+    </ul>
+
+    <p class="menu-title">OTHER</p>
+
+    <div class="sidebar-logout">
+        <a th:href="@{/admin/logout}">
+            <i class="fas fa-right-from-bracket"></i>Logout
+        </a>
+    </div>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="main-content">
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+        <div>
+            <h2>
+                <i class="fas fa-certificate"></i>
+                Bonafide Certificate
+            </h2>
+
+            <p>Student Bonafide Certificate Management</p>
+        </div>
+    </div>
+
+
+    <!-- GENERATE FORM -->
+
+    <div class="card">
+
+        <h3>
+            <i class="fas fa-file-circle-plus"></i>
+            Generate Bonafide Certificate
+        </h3>
+
+        <form th:action="@{/admin/bonafide/save}"
+              method="post"
+              id="bonafideForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>GR Number *</label>
+
+                    <input type="text"
+                           id="grNo"
+                           name="grNo"
+                           required
+                           placeholder="Enter GR Number">
+
+                    <button type="button"
+                            class="btn btn-primary"
+                            style="margin-top:10px"
+                            onclick="fetchStudent()">
+
+                        <i class="fas fa-search"></i>
+                        Search Student
+
+                    </button>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Student Name</label>
+
+                    <input type="text"
+                           id="studentName"
+                           name="studentName"
+                           readonly
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Date of Birth</label>
+
+                    <input type="date"
+                           id="birthDate"
+                           name="birthDate"
+                           readonly
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Caste</label>
+
+                    <input type="text"
+                           id="caste"
+                           name="caste"
+                           readonly>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Birth Place</label>
+
+                    <input type="text"
+                           id="birthplace"
+                           name="birthplace"
+                           readonly>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Certificate Date</label>
+
+                    <input type="date"
+                           id="issueDate"
+                           name="issueDate"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <!-- STUDENT PHOTO -->
+
+            <div class="form-group" style="margin-top:18px">
+
+                <label>Student Photo</label>
+
+                <div class="photo-box">
+
+                    <span id="photoPlaceholder">Photo</span>
+
+                    <img id="studentPhoto"
+                         src=""
+                         style="display:none"
+                         alt="Student Photo">
+
+                </div>
+
+                <input type="hidden"
+                       id="photo"
+                       name="photo">
+
+            </div>
+
+
+            <div id="fetchError" class="alert error"></div>
+
+
+            <div class="form-actions">
+
+                <button type="submit"
+                        class="btn btn-success"
+                        id="saveBtn"
+                        disabled>
+
+                    <i class="fas fa-save"></i>
+                    Save Certificate
+
+                </button>
+
+
+                <button type="reset"
+                        class="btn btn-secondary"
+                        onclick="resetForm()">
+
+                    <i class="fas fa-rotate-left"></i>
+                    Reset
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- SAVED CERTIFICATE LIST -->
+
+    <div class="card">
+
+        <h3>
+            <i class="fas fa-list"></i>
+            Saved Bonafide Certificates
+        </h3>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Sr.No</th>
+                        <th>GR Number</th>
+                        <th>Student Name</th>
+                        <th>Date of Birth</th>
+                        <th>Caste</th>
+                        <th>Certificate Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    <!-- RECORDS AVAILABLE -->
+
+                    <tr th:if="${bonafideList != null and !#lists.isEmpty(bonafideList)}"
+                        th:each="b,stat : ${bonafideList}">
+
+                        <td th:text="${stat.count}"></td>
+
+                        <td th:text="${b.grNo}"></td>
+
+                        <td th:text="${b.studentName}"></td>
+
+                        <td th:text="${b.birthDate}"></td>
+
+                        <td th:text="${b.caste}"></td>
+
+                        <td th:text="${b.issueDate}"></td>
+
+                        <td>
+
+                            <div class="actions">
+
+                                <!-- VIEW -->
+
+                                <a th:href="@{/admin/bonafide/view/{id}(id=${b.id})}"
+                                   class="btn btn-primary"
+                                   title="View">
+
+                                    <i class="fas fa-eye"></i>
+
+                                </a>
+
+
+                                <!-- PRINT -->
+
+                                <a th:href="@{/admin/bonafide/print/{id}(id=${b.id})}"
+                                   class="btn btn-success"
+                                   title="Print">
+
+                                    <i class="fas fa-print"></i>
+
+                                </a>
+
+
+                                <!-- EDIT -->
+
+                                <button type="button"
+                                        class="btn btn-warning edit-btn"
+                                        title="Edit"
+
+                                        th:attr="
+                                        data-id=${b.id},
+                                        data-grno=${b.grNo},
+                                        data-name=${b.studentName},
+                                        data-dob=${b.birthDate},
+                                        data-caste=${b.caste},
+                                        data-birthplace=${b.birthplace},
+                                        data-issuedate=${b.issueDate},
+                                        data-photo=${b.photo}"
+
+                                        onclick="editFromButton(this)">
+
+                                    <i class="fas fa-pen"></i>
+
+                                </button>
+
+
+                                <!-- DELETE -->
+
+                                <form th:action="@{/admin/bonafide/delete/{id}(id=${b.id})}"
+                                      method="post"
+                                      onsubmit="return confirm('Are you sure you want to delete this certificate?')">
+
+                                    <button type="submit"
+                                            class="btn btn-danger"
+                                            title="Delete">
+
+                                        <i class="fas fa-trash"></i>
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- EMPTY LIST -->
+
+                    <tr th:if="${bonafideList == null or #lists.isEmpty(bonafideList)}">
+
+                        <td colspan="7"
+                            style="text-align:center;color:#94a3b8;padding:25px;">
+
+                            No Bonafide Certificates Found
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <div class="bottom-footer">
+        © 2026 Sane Guruji Vidya Niketan. All Rights Reserved.
+    </div>
+
+</div>
+
+
+<!-- EDIT POPUP -->
+
+<div class="modal" id="editModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h3>
+                <i class="fas fa-pen-to-square"></i>
+                Edit Bonafide Certificate
+            </h3>
+
+            <button type="button"
+                    class="close"
+                    onclick="closeEdit()">
+
+                &times;
+
+            </button>
+
+        </div>
+
+
+        <!-- EDIT FORM -->
+
+        <form id="editForm"
+              method="post"
+              onsubmit="return validateEditForm()">
+
+            <!-- CSRF TOKEN -->
+
+            <input type="hidden"
+                   th:if="${_csrf != null}"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>GR Number</label>
+
+                    <input type="text"
+                           name="grNo"
+                           id="editGrNo"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Student Name</label>
+
+                    <input type="text"
+                           name="studentName"
+                           id="editName"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Date of Birth</label>
+
+                    <input type="date"
+                           name="birthDate"
+                           id="editDob"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Caste</label>
+
+                    <input type="text"
+                           name="caste"
+                           id="editCaste">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Birth Place</label>
+
+                    <input type="text"
+                           name="birthplace"
+                           id="editBirthplace">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Certificate Date</label>
+
+                    <input type="date"
+                           name="issueDate"
+                           id="editIssueDate"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <!-- PHOTO HIDDEN FIELD -->
+
+            <input type="hidden"
+                   name="photo"
+                   id="editPhoto">
+
+
+            <div class="form-actions">
+
+                <button type="submit"
+                        class="btn btn-success"
+                        id="updateBtn">
+
+                    <i class="fas fa-save"></i>
+                    Update
+
+                </button>
+
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        onclick="closeEdit()">
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* SIDEBAR */
+
+function toggleMenu() {
+
+    document.getElementById("sidebar")
+        .classList.toggle("show");
+
+}
+
+
+/* TODAY'S DATE */
+
+function setTodayDate() {
+
+    const today = new Date();
+
+    const year = today.getFullYear();
+
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+
+    const day = String(today.getDate()).padStart(2, '0');
+
+    document.getElementById("issueDate").value =
+        `${year}-${month}-${day}`;
+
+}
+
+setTodayDate();
+
+
+/* FETCH STUDENT */
+
+async function fetchStudent() {
+
+    const grNo = document.getElementById("grNo").value.trim();
+
+    const error = document.getElementById("fetchError");
+    const saveBtn = document.getElementById("saveBtn");
+
+    error.style.display = "none";
+    saveBtn.disabled = true;
+
+    if (!grNo) {
+        showError("Please enter GR Number");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            "/admin/bonafide/fetch/" + encodeURIComponent(grNo)
+        );
+
+        if (!response.ok) {
+            throw new Error("HTTP Error: " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (!data.studentName) {
+            throw new Error("Student data not found");
+        }
+
+        document.getElementById("studentName").value =
+            data.studentName || "";
+
+        document.getElementById("birthDate").value =
+            data.birthDate || "";
+
+        document.getElementById("caste").value =
+            data.caste || "";
+
+        document.getElementById("birthplace").value =
+            data.birthplace || "";
+
+        document.getElementById("photo").value =
+            data.photo || "";
+
+        const photo = document.getElementById("studentPhoto");
+        const placeholder = document.getElementById("photoPlaceholder");
+
+        if (data.photo) {
+            photo.src = data.photo;
+            photo.style.display = "block";
+            placeholder.style.display = "none";
+        } else {
+            photo.src = "";
+            photo.style.display = "none";
+            placeholder.style.display = "block";
+        }
+
+        saveBtn.disabled = false;
+
+    } catch (e) {
+
+        console.error("Student Fetch Error:", e);
+
+        showError("विद्यार्थी मिळाला नाही");
+
+        saveBtn.disabled = true;
+    }
+}
+/* SHOW ERROR */
+
+function showError(message) {
+
+    const error = document.getElementById("fetchError");
+
+    error.innerText = message;
+
+    error.style.display = "block";
+
+}
+
+
+/* GR NUMBER CHANGE */
+
+document.getElementById("grNo").addEventListener("input", function() {
+
+    document.getElementById("saveBtn").disabled = true;
+
+    document.getElementById("studentName").value = "";
+
+    document.getElementById("birthDate").value = "";
+
+    document.getElementById("caste").value = "";
+
+    document.getElementById("birthplace").value = "";
+
+    document.getElementById("photo").value = "";
+
+    document.getElementById("studentPhoto").src = "";
+
+    document.getElementById("studentPhoto").style.display = "none";
+
+    document.getElementById("photoPlaceholder").style.display = "block";
+
+    document.getElementById("fetchError").style.display = "none";
+
+});
+
+
+/* RESET FORM */
+
+function resetForm() {
+
+    document.getElementById("saveBtn").disabled = true;
+
+    document.getElementById("studentPhoto").src = "";
+
+    document.getElementById("studentPhoto").style.display = "none";
+
+    document.getElementById("photoPlaceholder").style.display = "block";
+
+    document.getElementById("photo").value = "";
+
+    document.getElementById("fetchError").style.display = "none";
+
+    setTodayDate();
+
+}
+
+
+/* EDIT POPUP */
+
+function editFromButton(button) {
+
+    const id = button.getAttribute("data-id");
+
+    if (!id) {
+
+        alert("Certificate ID not found!");
+
+        return;
+
+    }
+
+    // SET UPDATE URL
+
+    document.getElementById("editForm").action =
+        "/admin/bonafide/update/" + encodeURIComponent(id);
+
+
+    // FETCH EXISTING DATA
+
+    document.getElementById("editGrNo").value =
+        button.getAttribute("data-grno") || "";
+
+    document.getElementById("editName").value =
+        button.getAttribute("data-name") || "";
+
+    document.getElementById("editDob").value =
+        formatDate(button.getAttribute("data-dob"));
+
+    document.getElementById("editCaste").value =
+        button.getAttribute("data-caste") || "";
+
+    document.getElementById("editBirthplace").value =
+        button.getAttribute("data-birthplace") || "";
+
+    document.getElementById("editIssueDate").value =
+        formatDate(button.getAttribute("data-issuedate"));
+
+    document.getElementById("editPhoto").value =
+        button.getAttribute("data-photo") || "";
+
+
+    // OPEN MODAL
+
+    document.getElementById("editModal").style.display = "flex";
+
+}
+
+
+/* FORMAT DATE FOR DATE INPUT */
+
+function formatDate(dateValue) {
+
+    if (!dateValue) return "";
+
+    const value = String(dateValue).trim();
+
+    // Already YYYY-MM-DD
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+
+        return value;
+
+    }
+
+    // Handle timestamp format
+
+    if (value.includes("T")) {
+
+        return value.split("T")[0];
+
+    }
+
+    return value;
+
+}
+
+
+/* VALIDATE EDIT FORM */
+
+function validateEditForm() {
+
+    const form = document.getElementById("editForm");
+
+    if (!form.action || form.action.endsWith("/update/")) {
+
+        alert("Invalid certificate ID!");
+
+        return false;
+
+    }
+
+    document.getElementById("updateBtn").disabled = true;
+
+    return true;
+
+}
+
+
+/* CLOSE EDIT */
+
+function closeEdit() {
+
+    document.getElementById("editModal").style.display = "none";
+
+    document.getElementById("updateBtn").disabled = false;
+
+}
+
+
+/* CLICK OUTSIDE MODAL */
+
+window.addEventListener("click", function(event) {
+
+    const modal = document.getElementById("editModal");
+
+    if (event.target === modal) {
+
+        closeEdit();
+
+    }
+
+});
+
+
+/* ESC KEY */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closeEdit();
+
+    }
+
+});
+
+
+
+
+
+
+</script>
+
+
+
+
+
+</body>
+</html>

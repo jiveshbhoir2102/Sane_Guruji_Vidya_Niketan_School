@@ -1,0 +1,1613 @@
+
+<!DOCTYPE html>
+<html lang="mr" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>शिक्षक व्यवस्थापन | Sane Guruji Vidya Niketan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --navy:#171b3b;
+    --navy2:#222750;
+    --bg:#f4f5fb;
+    --text:#1b1f3b;
+    --muted:#6e7594;
+    --white:#fff;
+    --grad-primary:linear-gradient(135deg,#4338ca 0%,#7e22ce 50%,#db2777 100%);
+    --grad-banner:linear-gradient(125deg,#1e1b4b 0%,#4c1d95 40%,#7e22ce 75%,#be185d 100%);
+    --grad-accent:linear-gradient(135deg,#6366f1 0%,#a855f7 50%,#ec4899 100%);
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family:'Poppins','Noto Sans Devanagari',sans-serif;
+    background:
+        radial-gradient(circle at 10% 8%,rgba(126,34,206,.14),transparent 38%),
+        radial-gradient(circle at 90% 12%,rgba(219,39,119,.12),transparent 36%),
+        radial-gradient(circle at 80% 88%,rgba(37,99,235,.12),transparent 40%),
+        linear-gradient(135deg,#f2f1ff 0%,#fcf2ff 50%,#edf4ff 100%);
+    background-attachment:fixed;
+    color:var(--text);
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width:265px;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    background:linear-gradient(165deg,#171b3b,#252c5b 65%,#34366d);
+    color:white;
+    padding:25px 17px;
+    z-index:1000;
+    overflow-y:auto;
+    transition:.35s;
+    font-family:'Inter',sans-serif;
+}
+
+.school-logo {
+    text-align:center;
+    padding:8px 5px 27px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.logo-icon {
+    width:66px;
+    height:66px;
+    margin:auto auto 13px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#f9c76a,#f08b50);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:29px;
+    color:#252750;
+    box-shadow:0 8px 25px rgba(240,139,80,.28);
+}
+
+.school-logo h2 {
+    font-family:'Outfit',sans-serif;
+    font-size:19px;
+    font-weight:700;
+}
+
+.school-logo p {
+    color:#b8c1ed;
+    font-size:11px;
+    margin-top:5px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.menu-title {
+    color:#858ebd;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1.8px;
+    margin:29px 0 13px 12px;
+}
+
+.sidebar ul {
+    list-style:none;
+}
+
+.sidebar li {
+    margin-bottom:6px;
+}
+
+.sidebar li a {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:13px 14px;
+    text-decoration:none;
+    color:#c5c9df;
+    border-radius:11px;
+    font-size:13px;
+    font-weight:500;
+    transition:.25s;
+}
+
+.sidebar li a i {
+    width:20px;
+    font-size:16px;
+    text-align:center;
+}
+
+.sidebar li a:hover,
+.sidebar li a.active {
+    background:linear-gradient(100deg,#5659b8,#7778d7);
+    color:white;
+    box-shadow:0 6px 18px rgba(95,95,200,.25);
+}
+
+.sidebar-logout {
+    margin-top:30px;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,.12);
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:10px 15px;
+    box-sizing:border-box;
+}
+
+.sidebar-logout a {
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:12px;
+    box-sizing:border-box;
+    border-radius:10px;
+    text-decoration:none;
+    color:#ffaaaa;
+    background:rgba(255,90,110,.12);
+    font-size:13px;
+    font-weight:600;
+    text-align:center;
+    transition:.3s;
+}
+
+.sidebar-logout a:hover {
+    background:#e94e68;
+    color:white;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    margin-left:265px;
+    padding:28px 34px;
+    min-height:100vh;
+}
+
+/* TOPBAR */
+
+.topbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(18px);
+    padding:16px 24px;
+    border-radius:20px;
+    margin-bottom:26px;
+    border:1px solid rgba(255,255,255,.95);
+    box-shadow:0 12px 32px rgba(67,56,202,.08);
+}
+
+.topbar-left {
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.topbar h2 {
+    font-family:'Outfit',sans-serif;
+    font-size:24px;
+    font-weight:800;
+    background:var(--grad-primary);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    line-height:1.3;
+}
+
+.topbar p {
+    font-size:12px;
+    color:var(--muted);
+    margin-top:2px;
+    font-weight:500;
+}
+
+.topbar-right {
+    display:flex;
+    align-items:center;
+    gap:17px;
+}
+
+.admin-profile {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:linear-gradient(135deg,rgba(99,102,241,.09),rgba(219,39,119,.09));
+    padding:7px 15px 7px 8px;
+    border-radius:16px;
+    border:1px solid rgba(126,34,206,.18);
+}
+
+.profile-avatar {
+    width:42px;
+    height:42px;
+    border-radius:13px;
+    background:var(--grad-primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:18px;
+    box-shadow:0 6px 16px rgba(126,34,206,.35);
+}
+
+.admin-profile h4 {
+    font-size:13.5px;
+    font-weight:700;
+    color:#1b1f3b;
+}
+
+.admin-profile span {
+    font-size:11px;
+    color:#7e22ce;
+    font-weight:600;
+}
+
+.menu-toggle {
+    display:none;
+    background:linear-gradient(135deg,#eef2ff,#fae8ff);
+    border:1px solid rgba(126,34,206,.22);
+    color:#4c1d95;
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    font-size:19px;
+    cursor:pointer;
+}
+
+/* PAGE BANNER */
+
+.page-banner {
+    position:relative;
+    overflow:hidden;
+    padding:36px 38px;
+    border-radius:26px;
+    margin-bottom:28px;
+    color:white;
+    background:var(--grad-banner);
+    box-shadow:0 20px 45px rgba(76,29,149,.32);
+    border:1px solid rgba(255,255,255,.16);
+}
+
+.page-banner::before {
+    content:"";
+    position:absolute;
+    width:320px;
+    height:320px;
+    border-radius:50%;
+    right:-50px;
+    top:-140px;
+    background:radial-gradient(circle,rgba(255,255,255,.25),rgba(255,255,255,.02) 70%);
+}
+
+.page-banner::after {
+    content:"";
+    position:absolute;
+    width:240px;
+    height:240px;
+    border-radius:50%;
+    right:16%;
+    bottom:-130px;
+    background:radial-gradient(circle,rgba(236,72,153,.45),transparent 70%);
+}
+
+.banner-content {
+    position:relative;
+    z-index:2;
+}
+
+.banner-tag {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:2px;
+    color:#fff;
+    background:rgba(255,255,255,.16);
+    padding:6px 15px;
+    border-radius:30px;
+    border:1px solid rgba(255,255,255,.28);
+}
+
+.page-banner h1 {
+    font-family:'Baloo 2','Poppins','Noto Sans Devanagari',sans-serif;
+    font-size:36px;
+    font-weight:800;
+    margin:14px 0 8px;
+    line-height:1.35;
+    letter-spacing:.3px;
+    text-shadow:0 4px 18px rgba(15,10,45,.35);
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.page-banner h1 i {
+    background:rgba(255,255,255,.2);
+    padding:10px 12px;
+    border-radius:14px;
+    font-size:24px;
+    border:1px solid rgba(255,255,255,.28);
+}
+
+.page-banner p {
+    color:rgba(255,255,255,.92);
+    font-size:14.5px;
+    line-height:1.85;
+    max-width:690px;
+}
+
+.banner-actions {
+    display:flex;
+    gap:14px;
+    margin-top:24px;
+    flex-wrap:wrap;
+}
+
+.banner-btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    text-decoration:none;
+    padding:13px 24px;
+    border-radius:14px;
+    font-family:'Poppins','Noto Sans Devanagari',sans-serif;
+    font-size:13.5px;
+    font-weight:700;
+    transition:all .3s;
+}
+
+.banner-btn:hover {
+    transform:translateY(-3px) scale(1.02);
+}
+
+.banner-add {
+    background:linear-gradient(135deg,#fff,#fdf2f8);
+    color:#5b21b6;
+    box-shadow:0 12px 26px rgba(17,12,54,.28);
+}
+
+/* TOOLBAR */
+
+.toolbar-box {
+    background:rgba(255,255,255,.90);
+    backdrop-filter:blur(16px);
+    padding:24px 26px;
+    border-radius:24px;
+    margin-bottom:28px;
+    box-shadow:0 14px 34px rgba(67,56,202,.08);
+    border:1px solid rgba(255,255,255,.98);
+}
+
+.toolbar-heading {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:18px;
+}
+
+.toolbar-heading-icon {
+    width:44px;
+    height:44px;
+    border-radius:14px;
+    background:var(--grad-primary);
+    color:white;
+    display:grid;
+    place-items:center;
+    font-size:17px;
+    box-shadow:0 8px 18px rgba(126,34,206,.3);
+}
+
+.toolbar-heading h3 {
+    font-family:'Baloo 2','Poppins','Noto Sans Devanagari',sans-serif;
+    font-size:21px;
+    font-weight:800;
+    color:#1b1f3b;
+}
+
+.toolbar-heading p {
+    font-size:12.5px;
+    color:var(--muted);
+    font-weight:500;
+}
+
+.toolbar {
+    display:grid;
+    grid-template-columns:1.8fr 1fr 1fr;
+    gap:14px;
+}
+
+.search {
+    position:relative;
+}
+
+.search i {
+    position:absolute;
+    left:16px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#7e22ce;
+}
+
+.search input,
+.toolbar select {
+    width:100%;
+    height:48px;
+    border:1.5px solid #e2e4f3;
+    border-radius:14px;
+    padding:0 15px;
+    outline:none;
+    color:#1e2240;
+    background:#fff;
+    font-size:13.5px;
+    font-family:'Poppins','Noto Sans Devanagari',sans-serif;
+}
+
+.search input {
+    padding-left:45px;
+}
+
+.search input:focus,
+.toolbar select:focus,
+.field input:focus,
+.field select:focus {
+    border-color:#7e22ce;
+    box-shadow:0 0 0 4px rgba(126,34,206,.14);
+}
+
+/* SECTION TITLE */
+
+.section-title {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:22px;
+    gap:12px;
+}
+
+.section-title h3 {
+    font-family:'Baloo 2','Poppins','Noto Sans Devanagari',sans-serif;
+    font-size:24px;
+    font-weight:800;
+    color:#1b1f3b;
+}
+
+.section-title p {
+    font-size:13px;
+    color:var(--muted);
+    margin-top:2px;
+}
+
+.section-count {
+    background:var(--grad-primary);
+    color:white;
+    padding:10px 18px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:700;
+    box-shadow:0 8px 20px rgba(126,34,206,.28);
+}
+
+/* TEACHER CARDS */
+
+.teacher-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:22px;
+}
+
+.teacher-card {
+    position:relative;
+    overflow:hidden;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(12px);
+    border-radius:24px;
+    padding:22px;
+    border:1px solid rgba(255,255,255,.98);
+    box-shadow:0 12px 32px rgba(67,56,202,.09);
+    transition:all .35s;
+    min-width:0;
+}
+
+.teacher-card:hover {
+    transform:translateY(-8px);
+    box-shadow:0 24px 48px rgba(126,34,206,.20);
+    border-color:rgba(168,85,247,.4);
+}
+
+.card-gradient {
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:7px;
+    background:linear-gradient(90deg,#4338ca,#9333ea,#db2777,#f59e0b);
+}
+
+.card-top {
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:8px 0 18px;
+    border-bottom:1.5px dashed #e6e3f8;
+}
+
+.photo {
+    width:76px;
+    height:76px;
+    flex-shrink:0;
+    border-radius:20px;
+    object-fit:cover;
+    background:#f3e8ff;
+    padding:3px;
+    background-image:var(--grad-primary);
+    box-shadow:0 8px 20px rgba(126,34,206,.24);
+}
+
+.teacher-name {
+    font-family:'Baloo 2','Poppins','Noto Sans Devanagari',sans-serif;
+    font-size:20px;
+    font-weight:800;
+    color:#1b1f3b;
+    overflow-wrap:anywhere;
+    line-height:1.35;
+}
+
+.designation {
+    display:inline-block;
+    font-size:12px;
+    color:#5b21b6;
+    background:linear-gradient(135deg,#ede9fe,#fce7f3);
+    padding:5px 13px;
+    border-radius:20px;
+    margin-top:6px;
+    font-weight:700;
+    border:1px solid rgba(126,34,206,.22);
+}
+
+.info {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    padding:18px 0;
+}
+
+.info-item {
+    min-width:0;
+    background:linear-gradient(135deg,#f7f6ff,#fdf2f8);
+    padding:11px 13px;
+    border-radius:14px;
+    border:1px solid rgba(126,34,206,.10);
+}
+
+.info-item small {
+    display:block;
+    color:#6b7294;
+    font-size:11.5px;
+    font-weight:600;
+    margin-bottom:4px;
+}
+
+.info-item small i {
+    color:#7e22ce;
+    margin-right:5px;
+}
+
+.info-item strong {
+    display:block;
+    font-size:13px;
+    color:#1b1f3b;
+    font-weight:700;
+    overflow-wrap:anywhere;
+}
+
+.card-buttons {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.card-buttons a,
+.card-buttons button {
+    border:0;
+    text-decoration:none;
+    border-radius:12px;
+    padding:11px 10px;
+    font-size:12.5px;
+    font-weight:700;
+    font-family:'Poppins','Noto Sans Devanagari',sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    cursor:pointer;
+    transition:all .25s;
+}
+
+.details-btn {
+    background:linear-gradient(135deg,#4f46e5,#7e22ce);
+    color:white;
+}
+
+.edit-btn {
+    background:linear-gradient(135deg,#0284c7,#2563eb);
+    color:white;
+}
+
+.delete-btn {
+    grid-column:1/-1;
+    background:linear-gradient(135deg,#fff1f2,#ffe4e6);
+    color:#be123c;
+    border:1px solid rgba(225,29,72,.2);
+}
+
+.delete-btn:hover {
+    background:linear-gradient(135deg,#f43f5e,#be123c);
+    color:white;
+}
+
+.card-buttons a:hover,
+.card-buttons button:hover {
+    transform:translateY(-2px);
+    filter:brightness(1.06);
+}
+
+/* EMPTY STATE */
+
+.empty {
+    text-align:center;
+    background:rgba(255,255,255,.92);
+    padding:60px 24px;
+    border-radius:24px;
+    color:var(--muted);
+    box-shadow:0 14px 34px rgba(67,56,202,.09);
+}
+
+.empty-icon {
+    width:84px;
+    height:84px;
+    border-radius:26px;
+    margin:0 auto 18px;
+    display:grid;
+    place-items:center;
+    background:var(--grad-primary);
+    color:white;
+    font-size:32px;
+}
+
+.empty h3 {
+    font-family:'Baloo 2','Poppins','Noto Sans Devanagari',sans-serif;
+    font-size:24px;
+    color:#1b1f3b;
+    margin-bottom:8px;
+}
+
+.empty p {
+    font-size:14px;
+    margin-bottom:22px;
+}
+
+.empty a {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--grad-primary);
+    color:white;
+    padding:13px 24px;
+    border-radius:14px;
+    text-decoration:none;
+    font-size:13.5px;
+    font-weight:700;
+}
+
+.no-results {
+    display:none;
+    text-align:center;
+    padding:42px;
+    color:#5b21b6;
+    background:rgba(255,255,255,.94);
+    border-radius:20px;
+    font-size:15px;
+    font-weight:600;
+}
+
+/* MODALS */
+
+.modal {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(20,22,48,.68);
+    z-index:2000;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    backdrop-filter:blur(10px);
+}
+
+.modal.show {
+    display:flex;
+}
+
+.modal-box {
+    background:#fff;
+    width:100%;
+    max-width:680px;
+    max-height:92vh;
+    overflow-y:auto;
+    border-radius:24px;
+    padding:28px;
+    box-shadow:0 28px 80px rgba(17,21,45,.38);
+    animation:pop .28s;
+}
+
+@keyframes pop {
+    from {opacity:0;transform:translateY(20px) scale(.96)}
+    to {opacity:1;transform:translateY(0) scale(1)}
+}
+
+.modal-head {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:22px;
+    padding-bottom:14px;
+    border-bottom:1.5px solid #f0eefc;
+    gap:10px;
+}
+
+.modal-head h2 {
+    font-family:'Baloo 2','Poppins','Noto Sans Devanagari',sans-serif;
+    font-size:24px;
+    color:#4c1d95;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.modal-head h2 i {
+    color:#7e22ce;
+}
+
+.close {
+    border:0;
+    background:#f3f0ff;
+    color:#5b21b6;
+    border-radius:11px;
+    width:38px;
+    height:38px;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.form-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+}
+
+.field label {
+    display:block;
+    font-size:12.5px;
+    font-weight:700;
+    color:#3730a3;
+    margin-bottom:6px;
+}
+
+.field input,
+.field select {
+    width:100%;
+    height:45px;
+    border:1.5px solid #e2e4f3;
+    border-radius:12px;
+    padding:0 13px;
+    outline:none;
+    font-size:13px;
+    font-family:'Poppins','Noto Sans Devanagari',sans-serif;
+    background:#fafaff;
+    transition:.2s;
+}
+
+.field.full {
+    grid-column:1/-1;
+}
+
+.current-photo {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:18px;
+    padding:14px;
+    background:linear-gradient(135deg,#f5f3ff,#fdf2f8);
+    border-radius:16px;
+    border:1px solid rgba(126,34,206,.16);
+}
+
+.current-photo img {
+    width:62px;
+    height:62px;
+    border-radius:15px;
+    object-fit:cover;
+    background:#eee;
+    border:2px solid #9333ea;
+}
+
+.current-photo span {
+    font-size:12.5px;
+    color:#4b506e;
+    line-height:1.7;
+}
+
+.modal-actions {
+    display:flex;
+    justify-content:flex-end;
+    gap:12px;
+    margin-top:24px;
+}
+
+.modal-btn {
+    border:0;
+    border-radius:12px;
+    padding:12px 22px;
+    font-size:13px;
+    font-weight:700;
+    font-family:'Poppins','Noto Sans Devanagari',sans-serif;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.cancel {
+    background:#f1f2f9;
+    color:#4b506e;
+}
+
+.save {
+    background:var(--grad-primary);
+    color:white;
+    box-shadow:0 8px 20px rgba(126,34,206,.32);
+}
+
+.modal-btn:hover {
+    transform:translateY(-2px);
+}
+
+.delete-box {
+    max-width:440px;
+    text-align:center;
+}
+
+.delete-icon {
+    width:72px;
+    height:72px;
+    border-radius:22px;
+    background:linear-gradient(135deg,#ffe4e6,#fecdd3);
+    color:#e11d48;
+    display:grid;
+    place-items:center;
+    font-size:28px;
+    margin:6px auto 16px;
+}
+
+.delete-box h2 {
+    font-family:'Baloo 2','Poppins','Noto Sans Devanagari',sans-serif;
+    font-size:24px;
+    color:#1b1f3b;
+    margin-bottom:8px;
+}
+
+.delete-box p {
+    font-size:13.5px;
+    color:#5b617a;
+    line-height:1.8;
+}
+
+.delete-confirm {
+    background:linear-gradient(135deg,#f43f5e,#be123c);
+    color:white;
+}
+
+/* FOOTER */
+
+.bottom-footer {
+    text-align:center;
+    color:#7a819e;
+    font-size:12.5px;
+    font-weight:500;
+    margin-top:36px;
+    padding:18px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1200px) {
+    .teacher-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    .toolbar {
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:768px) {
+    .sidebar {
+        left:-265px;
+    }
+
+    .sidebar.show {
+        left:0;
+    }
+
+    .main-content {
+        margin-left:0;
+        padding:16px;
+    }
+
+    .menu-toggle {
+        display:grid;
+        place-items:center;
+    }
+
+    .topbar {
+        padding:14px 16px;
+    }
+
+    .topbar h2 {
+        font-size:19px;
+    }
+
+    .admin-profile {
+        padding:4px;
+        background:transparent;
+        border:none;
+    }
+
+    .admin-profile h4,
+    .admin-profile span {
+        display:none;
+    }
+
+    .page-banner {
+        padding:26px 22px;
+    }
+
+    .page-banner h1 {
+        font-size:27px;
+    }
+}
+
+@media(max-width:550px) {
+    .teacher-grid {
+        grid-template-columns:1fr;
+    }
+
+    .toolbar {
+        grid-template-columns:1fr;
+    }
+
+    .form-grid {
+        grid-template-columns:1fr;
+    }
+
+    .field.full {
+        grid-column:auto;
+    }
+
+    .modal-box {
+        padding:20px;
+    }
+
+    .section-title h3 {
+        font-size:20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="school-logo">
+        <div class="logo-icon">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h2>Sane Guruji</h2>
+        <p>Vidya Niketan</p>
+    </div>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <ul>
+        <li><a th:href="@{/admin/dashboard}"><i class="fas fa-chart-pie"></i>Dashboard</a></li>
+    <li><a th:href="@{/admin/admission}"><i class="fas fa-user-plus"></i>Admissions</a></li>
+        <li><a th:href="@{/admin/teachers}">
+    <i class="fas fa-chalkboard-teacher"></i>
+    Teachers
+</a></li>
+        
+        <li><a th:href="@{/academic-years}"><i class="fas fa-school"></i>Classes</a></li>
+       <li><a th:href="@{/admin/leaving-certificate}"><i class="fas fa-file-circle-check"></i>Leaving Certificate</a></li>
+        <li><a th:href="@{/fees}"><i class="fas fa-wallet"></i>Fees Management</a></li>
+        <li> <a th:href="@{/admin/bonafide}"><i class="fas fa-certificate"></i>Bonafide Certificate</a></li>
+        <li> <a th:href="@{/admin/timetable}"><i class="fas fa-calendar-days"></i>Timetable</a></li>
+    </ul>
+
+    <p class="menu-title">OTHER</p>
+
+   
+
+
+<p class="menu-title"></p>
+    <div class="sidebar-logout">
+        <a th:href="@{/admin/logout}">
+            <i class="fas fa-right-from-bracket"></i>
+            Logout
+        </a>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main-content">
+
+    <div class="topbar">
+
+        <div class="topbar-left">
+            <button class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div>
+                <h2>Teacher Management</h2>
+                <p>Manage your school's teaching staff</p>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <div class="admin-profile">
+                <div class="profile-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div>
+                    <h4 th:text="${adminName} ?: 'Administrator'">Administrator</h4>
+                    <span>School Administrator</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE BANNER -->
+
+    <div class="page-banner">
+        <div class="banner-content">
+            <span class="banner-tag">✦ SCHOOL ADMINISTRATION PORTAL</span>
+
+            <h1><i class="fas fa-chalkboard-teacher"></i> शिक्षक व्यवस्थापन</h1>
+
+            <p>
+                Sane Guruji Vidya Niketan मधील सर्व शिक्षकांची माहिती येथे व्यवस्थापित करा.
+                शिक्षकांची नोंदणी, माहिती पाहणे, संपादन आणि नोंद Delete करणे सहज शक्य आहे.
+            </p>
+
+            <div class="banner-actions">
+                <a th:href="@{/admin/teachers/add}" class="banner-btn banner-add">
+                    <i class="fas fa-user-plus"></i> नवीन शिक्षक जोडा
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEARCH AND FILTER -->
+
+    <div class="toolbar-box" th:if="${not #lists.isEmpty(teachers)}">
+
+        <div class="toolbar-heading">
+            <div class="toolbar-heading-icon">
+                <i class="fas fa-sliders"></i>
+            </div>
+            <div>
+                <h3>शिक्षक शोधा</h3>
+                <p>नाव, मोबाईल नंबर, पद किंवा रक्तगटानुसार शोधा</p>
+            </div>
+        </div>
+
+        <div class="toolbar">
+
+            <div class="search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput"
+                       placeholder="शिक्षकाचे नाव किंवा मोबाईल नंबर शोधा...">
+            </div>
+
+            <select id="designationFilter">
+                <option value="">सर्व पदे</option>
+                <option th:each="t : ${teachers}"
+                        th:value="${t.designation}"
+                        th:text="${t.designation}">
+                </option>
+            </select>
+
+            <select id="bloodFilter">
+                <option value="">सर्व रक्तगट</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+            </select>
+
+        </div>
+    </div>
+
+    <!-- TEACHER LIST -->
+
+    <div class="section-title" th:if="${not #lists.isEmpty(teachers)}">
+        <div>
+            <h3><i class="fas fa-id-card" style="color:#7e22ce"></i> शिक्षकांची यादी</h3>
+            <p>नोंदणीकृत शिक्षकांची संपूर्ण यादी</p>
+        </div>
+
+        <span class="section-count">
+            <i class="fas fa-users"></i>
+            <span th:text="${#lists.size(teachers)}">0</span> Teachers
+        </span>
+    </div>
+
+    <div class="teacher-grid" id="teacherGrid"
+         th:if="${not #lists.isEmpty(teachers)}">
+
+        <div class="teacher-card"
+             th:each="teacher : ${teachers}"
+             th:attr="data-name=${teacher.fullName},
+             data-mobile=${teacher.mobileNumber},
+             data-designation=${teacher.designation},
+             data-blood=${teacher.bloodGroup}">
+
+            <div class="card-gradient"></div>
+
+            <div class="card-top">
+
+                <img class="photo"
+                     th:src="${teacher.photo != null and !teacher.photo.isEmpty() ? teacher.photo : 'https://placehold.co/200x200/e9e7ff/6255c8?text=Teacher'}"
+                     th:alt="${teacher.fullName}"
+                     onerror="this.onerror=null;this.src='https://placehold.co/200x200/e9e7ff/6255c8?text=Teacher';">
+
+                <div>
+                    <div class="teacher-name" th:text="${teacher.fullName}">
+                        शिक्षकाचे नाव
+                    </div>
+
+                    <div class="designation" th:text="${teacher.designation}">
+                        पद
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="info">
+
+                <div class="info-item">
+                    <small><i class="fas fa-phone"></i> मोबाईल नंबर</small>
+                    <strong th:text="${teacher.mobileNumber}">मोबाईल</strong>
+                </div>
+
+                <div class="info-item">
+                    <small><i class="fas fa-droplet"></i> रक्तगट</small>
+                    <strong th:text="${teacher.bloodGroup}">रक्तगट</strong>
+                </div>
+
+                <div class="info-item">
+                    <small><i class="fas fa-calendar"></i> जन्मतारीख</small>
+                    <strong th:text="${teacher.birthDate}">जन्मतारीख</strong>
+                </div>
+
+                <div class="info-item">
+                    <small><i class="fas fa-briefcase"></i> रुजू तारीख</small>
+                    <strong th:text="${teacher.joiningDate}">रुजू तारीख</strong>
+                </div>
+
+            </div>
+
+            <div class="card-buttons">
+
+                <a class="details-btn"
+                   th:href="@{/admin/teachers/details/{id}(id=${teacher.id})}">
+                    <i class="fas fa-eye"></i> पूर्ण माहिती
+                </a>
+
+                <!-- EDIT BUTTON: EDUCATION ADDED -->
+
+                <button type="button" class="edit-btn"
+                    th:attr="data-id=${teacher.id},
+                    data-name=${teacher.fullName},
+                    data-birth=${teacher.birthDate},
+                    data-designation=${teacher.designation},
+                    data-education=${teacher.education},
+                    data-blood=${teacher.bloodGroup},
+                    data-joining=${teacher.joiningDate},
+                    data-retirement=${teacher.retirementDate},
+                    data-aadhaar=${teacher.aadhaarNumber},
+                    data-pan=${teacher.panNumber},
+                    data-shalarth=${teacher.shalarthId},
+                    data-mobile=${teacher.mobileNumber},
+                    data-photo=${teacher.photo}"
+                    onclick="openEdit(this)">
+
+                    <i class="fas fa-pen"></i> Edit
+                </button>
+
+                <button type="button" class="delete-btn"
+                    th:attr="data-id=${teacher.id},data-name=${teacher.fullName}"
+                    onclick="openDelete(this)">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- EMPTY STATE -->
+
+    <div class="empty" th:if="${#lists.isEmpty(teachers)}">
+
+        <div class="empty-icon">
+            <i class="fas fa-users"></i>
+        </div>
+
+        <h3>अद्याप शिक्षक नोंदणीकृत नाहीत</h3>
+
+        <p>नवीन शिक्षक जोडण्यासाठी खालील बटणावर क्लिक करा.</p>
+
+        <a th:href="@{/admin/teachers/add}">
+            <i class="fas fa-user-plus"></i> नवीन शिक्षक जोडा
+        </a>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+        <i class="fas fa-search"></i>
+        <p>तुमच्या शोधानुसार शिक्षक सापडले नाहीत.</p>
+    </div>
+
+    <div class="bottom-footer">
+        © 2026 Sane Guruji Vidya Niketan. All Rights Reserved.
+    </div>
+
+</div>
+
+<!-- EDIT POPUP -->
+
+<div class="modal" id="editModal">
+
+    <div class="modal-box">
+
+        <div class="modal-head">
+            <h2>
+                <i class="fas fa-user-pen"></i>
+                शिक्षक माहिती संपादित करा
+            </h2>
+
+            <button type="button" class="close"
+                    onclick="closeModal('editModal')">&times;</button>
+        </div>
+
+        <form id="editForm" method="post" enctype="multipart/form-data">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <div class="current-photo">
+                <img id="currentPhoto"
+                     src="https://placehold.co/100x100/e9e7ff/6255c8?text=Teacher"
+                     alt="Teacher">
+
+                <span>
+                    नवीन फोटो निवडल्यास जुना फोटो बदलला जाईल.
+                    फोटो न निवडल्यास जुना फोटो कायम राहील.
+                </span>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="field full">
+                    <label>नवीन फोटो (ऐच्छिक)</label>
+                    <input type="file" name="photoFile" accept=".jpg,.jpeg,.png">
+                </div>
+
+                <div class="field">
+                    <label>पूर्ण नाव</label>
+                    <input type="text" name="fullName" id="editName" required>
+                </div>
+
+                <div class="field">
+                    <label>जन्मतारीख</label>
+                    <input type="date" name="birthDate" id="editBirth" required>
+                </div>
+
+                <div class="field">
+                    <label>पद / हुद्दा</label>
+                    <input type="text" name="designation" id="editDesignation" required>
+                </div>
+
+                <!-- NEW EDUCATION FIELD -->
+
+                <div class="field">
+                    <label>शैक्षणिक पात्रता (Education)</label>
+                    <input type="text"
+                           name="education"
+                           id="editEducation"
+                           placeholder="उदा. B.A., B.Ed., M.A., M.Sc.">
+                </div>
+
+                <div class="field">
+                    <label>रक्तगट</label>
+                    <select name="bloodGroup" id="editBlood" required>
+                        <option value="">रक्तगट निवडा</option>
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>सेवेत रुजू तारीख</label>
+                    <input type="date" name="joiningDate" id="editJoining" required>
+                </div>
+
+                <div class="field">
+                    <label>सेवानिवृत्ती तारीख</label>
+                    <input type="date" name="retirementDate" id="editRetirement">
+                </div>
+
+                <div class="field">
+                    <label>मोबाईल नंबर</label>
+                    <input type="tel" name="mobileNumber" id="editMobile"
+                           pattern="[6-9][0-9]{9}" maxlength="10" required>
+                </div>
+
+                <div class="field">
+                    <label>शालार्थ ID</label>
+                    <input type="text" name="shalarthId" id="editShalarth">
+                </div>
+
+                <div class="field">
+                    <label>आधार क्रमांक</label>
+                    <input type="password" name="aadhaarNumber"
+                           id="editAadhaar" maxlength="12" autocomplete="off">
+                </div>
+
+                <div class="field">
+                    <label>PAN क्रमांक</label>
+                    <input type="password" name="panNumber"
+                           id="editPan" maxlength="10" autocomplete="off">
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button" class="modal-btn cancel"
+                        onclick="closeModal('editModal')">
+                    रद्द करा
+                </button>
+
+                <button type="submit" class="modal-btn save">
+                    <i class="fas fa-save"></i> बदल जतन करा
+                </button>
+
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- DELETE POPUP -->
+
+<div class="modal" id="deleteModal">
+
+    <div class="modal-box delete-box">
+
+        <div class="delete-icon">
+            <i class="fas fa-trash"></i>
+        </div>
+
+        <h2>शिक्षकाची नोंद Delete करायची?</h2>
+
+        <p>
+            <strong id="deleteTeacherName"></strong>
+            यांची माहिती कायमची Delete होईल.
+            ही कृती पुन्हा पूर्ववत करता येणार नाही.
+        </p>
+
+        <form id="deleteForm" method="post">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <div class="modal-actions" style="justify-content:center">
+
+                <button type="button" class="modal-btn cancel"
+                        onclick="closeModal('deleteModal')">
+                    नाही, रद्द करा
+                </button>
+
+                <button type="submit" class="modal-btn delete-confirm">
+                    <i class="fas fa-trash"></i> होय, Delete करा
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("show");
+}
+
+/* EDIT MODAL */
+
+function openEdit(button) {
+
+    const d = button.dataset;
+
+    document.getElementById('editForm').action =
+        '/admin/teachers/update/' + d.id;
+
+    document.getElementById('editName').value = d.name || '';
+    document.getElementById('editBirth').value = d.birth || '';
+    document.getElementById('editDesignation').value = d.designation || '';
+
+    // EDUCATION VALUE
+    document.getElementById('editEducation').value = d.education || '';
+
+    document.getElementById('editBlood').value = d.blood || '';
+    document.getElementById('editJoining').value = d.joining || '';
+    document.getElementById('editRetirement').value = d.retirement || '';
+    document.getElementById('editAadhaar').value = d.aadhaar || '';
+    document.getElementById('editPan').value = d.pan || '';
+    document.getElementById('editShalarth').value = d.shalarth || '';
+    document.getElementById('editMobile').value = d.mobile || '';
+
+    document.getElementById('currentPhoto').src =
+        d.photo && d.photo !== 'null'
+        ? d.photo
+        : 'https://placehold.co/100x100/e9e7ff/6255c8?text=Teacher';
+
+    document.getElementById('editModal').classList.add('show');
+}
+
+/* DELETE MODAL */
+
+function openDelete(button) {
+
+    document.getElementById('deleteForm').action =
+        '/admin/teachers/delete/' + button.dataset.id;
+
+    document.getElementById('deleteTeacherName').textContent =
+        button.dataset.name || 'हा शिक्षक';
+
+    document.getElementById('deleteModal').classList.add('show');
+}
+
+/* CLOSE MODAL */
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove('show');
+}
+
+/* CLICK OUTSIDE MODAL */
+
+document.querySelectorAll('.modal').forEach(modal => {
+
+    modal.addEventListener('click', function(e) {
+
+        if (e.target === modal) {
+            modal.classList.remove('show');
+        }
+
+    });
+
+});
+
+/* SEARCH AND FILTER */
+
+const searchInput = document.getElementById('searchInput');
+const designationFilter = document.getElementById('designationFilter');
+const bloodFilter = document.getElementById('bloodFilter');
+
+function filterTeachers() {
+
+    const search = searchInput
+        ? searchInput.value.toLowerCase().trim() : '';
+
+    const designation = designationFilter
+        ? designationFilter.value.toLowerCase() : '';
+
+    const blood = bloodFilter
+        ? bloodFilter.value.toLowerCase() : '';
+
+    let visible = 0;
+
+    document.querySelectorAll('.teacher-card').forEach(card => {
+
+        const name = (card.dataset.name || '').toLowerCase();
+        const mobile = (card.dataset.mobile || '').toLowerCase();
+        const post = (card.dataset.designation || '').toLowerCase();
+        const group = (card.dataset.blood || '').toLowerCase();
+
+        const match =
+            (name.includes(search) || mobile.includes(search)) &&
+            (!designation || post === designation) &&
+            (!blood || group === blood);
+
+        card.style.display = match ? '' : 'none';
+
+        if (match) visible++;
+
+    });
+
+    const noResults = document.getElementById('noResults');
+
+    if (noResults) {
+        noResults.style.display = visible === 0 ? 'block' : 'none';
+    }
+}
+
+if (searchInput) {
+    searchInput.addEventListener('input', filterTeachers);
+}
+
+if (designationFilter) {
+    designationFilter.addEventListener('change', filterTeachers);
+}
+
+if (bloodFilter) {
+    bloodFilter.addEventListener('change', filterTeachers);
+}
+
+function resetFilters() {
+
+    if (searchInput) searchInput.value = '';
+    if (designationFilter) designationFilter.value = '';
+    if (bloodFilter) bloodFilter.value = '';
+
+    filterTeachers();
+}
+
+</script>
+
+</body>
+</html>
