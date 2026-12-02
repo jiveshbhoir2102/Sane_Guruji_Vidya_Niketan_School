@@ -58,12 +58,14 @@ public class TimetableController {
             return "redirect:/admin/login";
         }
         this.loadDropdowns(model);
-        return "timetable";
+        return "Timetable";
     }
 
     private void loadDropdowns(Model model) {
         model.addAttribute("academicYears", this.academicYearRepo.findAll());
         model.addAttribute("teachers", this.teacherRepo.findAll());
+        model.addAttribute("days", List.of("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"));
+        model.addAttribute("periodNumbers", List.of(1, 2, 3, 4, 5, 6, 7, 8, 9));
     }
 
     @PostMapping("/configure")
@@ -177,20 +179,14 @@ public class TimetableController {
 
         this.loadDropdowns(model);
 
-        List<String> days = List.of("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday");
-        List<Integer> periods = List.of(1, 2, 3, 4, 5, 6, 7, 8, 9);
-
-        // Fixed: String key instead of CallSite
         Map<String, TimetableEntry> timetableGrid = new LinkedHashMap<>();
 
-        model.addAttribute("days", days);
-        model.addAttribute("periodNumbers", periods);
         model.addAttribute("viewType", viewType);
 
         if ("teacher".equals(viewType)) {
             if (teacherId == null) {
                 model.addAttribute("error", "Please select a Teacher.");
-                return "timetable";
+                return "Timetable";
             }
             Teacher teacher = this.teacherRepo.findById(teacherId)
                     .orElseThrow(() -> new RuntimeException("Teacher not found."));
@@ -208,7 +204,7 @@ public class TimetableController {
         } else {
             if (academicYear == null || academicYear.isBlank() || standard == null || standard.isBlank()) {
                 model.addAttribute("error", "Please select Academic Year and Standard.");
-                return "timetable";
+                return "Timetable";
             }
             ClassTimetable classTimetable = this.classTimetableRepo
                     .findByAcademicYearAndStandard(academicYear, standard)
@@ -216,7 +212,7 @@ public class TimetableController {
 
             if (classTimetable == null) {
                 model.addAttribute("error", "Timetable configuration not found.");
-                return "timetable";
+                return "Timetable";
             }
 
             List<TimetableEntry> entries = this.timetableEntryRepo
@@ -233,7 +229,7 @@ public class TimetableController {
         model.addAttribute("academicYear", academicYear);
         model.addAttribute("standard", standard);
         model.addAttribute("teacherId", teacherId);
-        return "timetable";
+        return "Timetable";
     }
 
     @PostMapping("/delete")
