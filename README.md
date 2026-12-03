@@ -46,28 +46,36 @@ The main objective is to reduce manual paperwork, improve data management, and m
 
 ### 📊 Admin Dashboard
 
+<img width="1366" height="768" alt="Screenshot (778)" src="https://github.com/user-attachments/assets/4e130a46-0fff-4a4b-8b75-8614784678a0" />
+
+<img width="1366" height="768" alt="Screenshot (780)" src="https://github.com/user-attachments/assets/51f9ca11-47ca-4158-9b58-6cd8997d121e" />
 
 
 
 
 ### 🎓 Student Admission
 
+<img width="1366" height="768" alt="Screenshot (781)" src="https://github.com/user-attachments/assets/33f39fa4-0f1d-4b0b-b024-78921dc3fc21" />
 
 
 ### 👨‍🏫 Teacher Management
 
+<img width="1366" height="768" alt="Screenshot (782)" src="https://github.com/user-attachments/assets/4ae935e5-b814-4eaf-9b59-dbb5bb228057" />
 
 
 ### 💰 Fees Management
+<img width="1366" height="768" alt="Screenshot (783)" src="https://github.com/user-attachments/assets/5667d2d4-a78b-41ee-a6e4-59fa21607bf3" />
 
 
 
 ### 📄 Leaving Certificate
 
+<img width="1366" height="768" alt="Screenshot (784)" src="https://github.com/user-attachments/assets/736192c1-6c02-47bf-92dd-c80a7fcef7c9" />
 
 
 ### 📜 Bonafide Certificate
 
+<img width="1366" height="768" alt="Screenshot (785)" src="https://github.com/user-attachments/assets/45966499-7583-4bd6-9ee0-defb6027befa" />
 
 
 ---
