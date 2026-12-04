@@ -1,19 +1,4 @@
-# 🏫 Sane Guruji Vidya Niketan – School Administration Portal
 
-
-
-\<p align="center">   \<b>A Smart, Modern & Digital School Administration Solution\</b> \</p>
-
-\<p align="center">   \<a href="[https://sane-guruji-vidya-niketan-school.onrender.com/admin/login](https://sane-guruji-vidya-niketan-school.onrender.com/admin/login)">     🚀 \*\*LIVE APPLICATION\*\*   \</a> \</p>
-
-
-
-
-\
-
-
-
-\
 
 
 ---
