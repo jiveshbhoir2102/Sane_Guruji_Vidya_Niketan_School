@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 
@@ -183,6 +182,7 @@ body {
     right:7%;
     top:-110px;
     box-shadow:0 0 0 25px rgba(255,255,255,.06);
+    pointer-events:none;
 }
 
 .page-heading small {
@@ -208,6 +208,8 @@ body {
 
 .form-section,
 .history-section {
+    position:relative;
+    z-index:2;
     background:white;
     padding:26px;
     border-radius:18px;
@@ -796,7 +798,7 @@ tbody tr:hover {
         </li>
 
         <li>
-            <a href="#">
+            <a th:href="@{/admin/timetable}">
                 <i class="fas fa-calendar-days"></i>Timetable
             </a>
         </li>
@@ -860,6 +862,7 @@ tbody tr:hover {
             <!-- CSRF TOKEN -->
 
             <input type="hidden"
+                   th:if="${_csrf != null}"
                    th:name="${_csrf.parameterName}"
                    th:value="${_csrf.token}">
 
@@ -914,7 +917,7 @@ tbody tr:hover {
 
                     <input type="text"
                            id="studentName"
-                          
+                           placeholder="Auto-filled after GR search"
                            readonly
                            required>
 
@@ -931,7 +934,7 @@ tbody tr:hover {
 
                     <input type="text"
                            id="studentStandard"
-                          
+                           placeholder="Auto-filled after GR search"
                            readonly>
 
                 </div>
@@ -1201,7 +1204,7 @@ tbody tr:hover {
                                     class="action-btn edit-btn"
                                     title="Edit"
                                     th:attr="data-id=${fee.feeId},
-                                             data-student=${fee.student.Studentid},
+                                             data-student=${fee.student.studentid},
                                              data-month=${fee.month},
                                              data-total=${fee.totalFees},
                                              data-paid=${fee.paidAmount},
@@ -1295,6 +1298,7 @@ tbody tr:hover {
                 <!-- CSRF TOKEN -->
 
                 <input type="hidden"
+                       th:if="${_csrf != null}"
                        th:name="${_csrf.parameterName}"
                        th:value="${_csrf.token}">
 
@@ -1311,7 +1315,7 @@ tbody tr:hover {
                             <option value="">Select Student</option>
 
                             <option th:each="student : ${students}"
-                                    th:value="${student.Studentid}"
+                                    th:value="${student.studentid}"
                                     th:text="${student.GR_No + ' - ' + student.fullName}">
                             </option>
 
@@ -1445,30 +1449,20 @@ tbody tr:hover {
 /* SIDEBAR */
 
 function toggleMenu() {
-
     document.getElementById("sidebar").classList.toggle("show");
-
 }
 
 /* FETCH STUDENT USING GR NUMBER */
 
 function fetchStudent() {
-
     const grInput = document.getElementById("grNumber");
-
     const grNo = grInput.value.trim();
-
     const message = document.getElementById("fetchMessage");
 
     if (grNo === "") {
-
         alert("Please enter Student GR Number.");
-
         return;
-
     }
-
-    // Clear previous student details
 
     clearStudentDetails();
 
@@ -1476,397 +1470,226 @@ function fetchStudent() {
     message.className = "fetch-message";
 
     fetch("/fetchStudentByGR?grNo=" + encodeURIComponent(grNo))
-
     .then(response => {
-
         if (!response.ok) {
-
             throw new Error("Student not found");
-
         }
-
         return response.json();
-
     })
-
     .then(student => {
-
-        document.getElementById("studentId").value =
-            student.studentId;
-
-        document.getElementById("studentName").value =
-            student.fullName || "";
-
-        document.getElementById("studentStandard").value =
-            student.standard || "";
+        document.getElementById("studentId").value = student.studentId;
+        document.getElementById("studentName").value = student.fullName || "";
+        document.getElementById("studentStandard").value = student.standard || "";
 
         message.innerText = "Student found successfully!";
         message.className = "fetch-message fetch-success";
-
     })
-
     .catch(error => {
-
         clearStudentDetails();
-
         message.innerText = "Student not found. Check GR Number.";
         message.className = "fetch-message fetch-error";
-
-        
-
     });
-
 }
 
 /* CLEAR STUDENT DETAILS */
 
 function clearStudentDetails() {
-
     document.getElementById("studentId").value = "";
-
     document.getElementById("studentName").value = "";
-
     document.getElementById("studentStandard").value = "";
-
 }
 
 /* AUTO CLEAR DETAILS WHEN GR CHANGES */
 
 document.getElementById("grNumber").addEventListener("input", function() {
-
     clearStudentDetails();
-
     document.getElementById("fetchMessage").innerText = "";
-
 });
 
 /* ENTER KEY TO SEARCH STUDENT */
 
 document.getElementById("grNumber").addEventListener("keydown", function(e) {
-
     if (e.key === "Enter") {
-
         e.preventDefault();
-
         fetchStudent();
-
     }
-
 });
 
 /* ADD FORM CALCULATION */
 
 const totalFees = document.getElementById("totalFees");
-
 const paidAmount = document.getElementById("paidAmount");
-
 const remainingAmount = document.getElementById("remainingAmount");
-
 const statusText = document.getElementById("statusText");
-
 const statusBox = document.getElementById("statusBox");
 
 function calculateFees() {
-
     let total = parseFloat(totalFees.value) || 0;
-
     let paid = parseFloat(paidAmount.value) || 0;
-
     let remaining = total - paid;
 
     remainingAmount.value = Math.max(0, remaining).toFixed(2);
 
     if (paid > total && total > 0) {
-
         statusText.innerText = "Invalid Amount";
-
         statusBox.style.color = "#dc5367";
-
         return;
-
     }
 
     if (paid <= 0) {
-
         statusText.innerText = "Pending";
-
         statusBox.style.color = "#dc5367";
-
-    }
-
-    else if (paid >= total && total > 0) {
-
+    } else if (paid >= total && total > 0) {
         statusText.innerText = "Paid";
-
         statusBox.style.color = "#159567";
-
-    }
-
-    else {
-
+    } else {
         statusText.innerText = "Partial";
-
         statusBox.style.color = "#d58a24";
-
     }
-
 }
 
 totalFees.addEventListener("input", calculateFees);
-
 paidAmount.addEventListener("input", calculateFees);
 
 /* ADD FORM VALIDATION */
 
 document.getElementById("feeForm").addEventListener("submit", function(e) {
-
     const studentId = document.getElementById("studentId").value;
-
     let total = parseFloat(totalFees.value) || 0;
-
     let paid = parseFloat(paidAmount.value) || 0;
 
     if (!studentId) {
-
         alert("Please fetch student using GR Number first.");
-
         e.preventDefault();
-
         return;
-
     }
 
     if (total <= 0) {
-
         alert("Please enter valid Total Fees.");
-
         e.preventDefault();
-
         return;
-
     }
 
     if (paid < 0 || paid > total) {
-
         alert("Paid Amount must be between 0 and Total Fees.");
-
         e.preventDefault();
-
         return;
-
     }
-
 });
 
 /* RESET ADD FORM */
 
 document.getElementById("feeForm").addEventListener("reset", function() {
-
     setTimeout(function() {
-
         remainingAmount.value = "";
-
         statusText.innerText = "Pending";
-
         statusBox.style.color = "#6865c7";
-
         clearStudentDetails();
-
         document.getElementById("grNumber").value = "";
-
         document.getElementById("fetchMessage").innerText = "";
-
     }, 10);
-
 });
 
 /* SEARCH FEES HISTORY USING GR NUMBER */
 
 function searchFeesByGR() {
-
-    const searchValue = document
-        .getElementById("historyGRSearch")
-        .value.trim()
-        .toLowerCase();
-
-    const rows = document.querySelectorAll(
-        ".history-section tbody tr[data-gr]"
-    );
-
+    const searchValue = document.getElementById("historyGRSearch").value.trim().toLowerCase();
+    const rows = document.querySelectorAll(".history-section tbody tr[data-gr]");
     let visibleCount = 0;
 
     rows.forEach(row => {
-
         const grNo = (row.getAttribute("data-gr") || "").toLowerCase();
-
         if (grNo.includes(searchValue)) {
-
             row.style.display = "";
-
             visibleCount++;
-
-        }
-
-        else {
-
+        } else {
             row.style.display = "none";
-
         }
-
     });
 
     const noResults = document.getElementById("noSearchResults");
-
     const resultText = document.getElementById("searchResult");
 
     if (searchValue !== "" && visibleCount === 0) {
-
         noResults.style.display = "table-row";
-
-    }
-
-    else {
-
+    } else {
         noResults.style.display = "none";
-
     }
 
     if (searchValue === "") {
-
         resultText.innerText = "Showing all payment records";
-
+    } else {
+        resultText.innerText = visibleCount + " payment record(s) found";
     }
-
-    else {
-
-        resultText.innerText =
-            visibleCount + " payment record(s) found";
-
-    }
-
 }
 
 /* OPEN EDIT POPUP */
 
 function openEditModal(button) {
-
     const id = button.getAttribute("data-id");
 
-    document.getElementById("editStudent").value =
-        button.getAttribute("data-student");
+    document.getElementById("editStudent").value = button.getAttribute("data-student") || "";
+    document.getElementById("editMonth").value = button.getAttribute("data-month") || "";
+    document.getElementById("editTotal").value = button.getAttribute("data-total") || "";
+    document.getElementById("editPaid").value = button.getAttribute("data-paid") || "";
+    document.getElementById("editDate").value = button.getAttribute("data-date") || "";
 
-    document.getElementById("editMonth").value =
-        button.getAttribute("data-month");
-
-    document.getElementById("editTotal").value =
-        button.getAttribute("data-total");
-
-    document.getElementById("editPaid").value =
-        button.getAttribute("data-paid");
-
-    document.getElementById("editDate").value =
-        button.getAttribute("data-date");
-
-    document.getElementById("editFeeForm").action =
-        "/updateFeePayment/" + id;
+    document.getElementById("editFeeForm").action = "/updateFeePayment/" + id;
 
     calculateEditRemaining();
-
     document.getElementById("editModal").classList.add("show");
-
 }
 
 /* CLOSE EDIT POPUP */
 
 function closeEditModal() {
-
     document.getElementById("editModal").classList.remove("show");
-
 }
 
 /* EDIT REMAINING CALCULATION */
 
 function calculateEditRemaining() {
-
-    const total = parseFloat(
-        document.getElementById("editTotal").value
-    ) || 0;
-
-    const paid = parseFloat(
-        document.getElementById("editPaid").value
-    ) || 0;
-
-    document.getElementById("editRemaining").value =
-        Math.max(0, total - paid).toFixed(2);
-
+    const total = parseFloat(document.getElementById("editTotal").value) || 0;
+    const paid = parseFloat(document.getElementById("editPaid").value) || 0;
+    document.getElementById("editRemaining").value = Math.max(0, total - paid).toFixed(2);
 }
 
-document.getElementById("editTotal").addEventListener(
-    "input",
-    calculateEditRemaining
-);
-
-document.getElementById("editPaid").addEventListener(
-    "input",
-    calculateEditRemaining
-);
+document.getElementById("editTotal").addEventListener("input", calculateEditRemaining);
+document.getElementById("editPaid").addEventListener("input", calculateEditRemaining);
 
 /* EDIT FORM VALIDATION */
 
 document.getElementById("editFeeForm").addEventListener("submit", function(e) {
-
-    const total = parseFloat(
-        document.getElementById("editTotal").value
-    ) || 0;
-
-    const paid = parseFloat(
-        document.getElementById("editPaid").value
-    ) || 0;
+    const total = parseFloat(document.getElementById("editTotal").value) || 0;
+    const paid = parseFloat(document.getElementById("editPaid").value) || 0;
 
     if (total <= 0) {
-
         alert("Please enter valid Total Fees.");
-
         e.preventDefault();
-
         return;
-
     }
 
     if (paid < 0 || paid > total) {
-
         alert("Paid Amount must be between 0 and Total Fees.");
-
         e.preventDefault();
-
         return;
-
     }
-
 });
 
 /* CLICK OUTSIDE POPUP TO CLOSE */
 
 document.getElementById("editModal").addEventListener("click", function(e) {
-
     if (e.target === this) {
-
         closeEditModal();
-
     }
-
 });
 
 /* ESCAPE KEY TO CLOSE */
 
 document.addEventListener("keydown", function(e) {
-
     if (e.key === "Escape") {
-
         closeEditModal();
-
     }
-
 });
 
 </script>

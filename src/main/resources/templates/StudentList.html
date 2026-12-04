@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="mr" xmlns:th="http://www.thymeleaf.org">
 
@@ -199,19 +198,22 @@ h2 {
     cursor: pointer;
 }
 
-.add-btn {
-    background: linear-gradient(135deg,#6366f1,#9333ea,#db2777);
+/* STUDENT COUNT */
+.student-count {
+    background: linear-gradient(135deg, #5659b8, #7778d7);
     color: white;
-    padding: 13px 22px;
-    text-decoration: none;
+    padding: 12px 22px;
     border-radius: 12px;
-    font-weight: 700;
-    box-shadow: 0 6px 18px rgba(124,58,237,0.25);
-    transition: 0.3s;
+    font-size: 15px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 5px 15px rgba(86, 89, 184, 0.2);
 }
 
-.add-btn:hover {
-    transform: translateY(-3px);
+.student-count i {
+    font-size: 18px;
 }
 
 /* SUCCESS MESSAGE */
@@ -236,7 +238,7 @@ table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    min-width: 850px;
+    min-width: 920px;
     background: white;
 }
 
@@ -256,6 +258,7 @@ td {
     color: #334155;
     font-size: 14px;
     font-weight: 500;
+    vertical-align: middle;
 }
 
 tbody tr {
@@ -280,22 +283,46 @@ tbody tr:hover {
 }
 
 /* ACTION BUTTONS */
+.action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    min-width: 290px;
+}
+
+.action-buttons form {
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+}
+
 .action {
-    display: inline-block;
-    padding: 9px 13px;
-    border-radius: 8px;
-    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 88px;
+    min-width: 88px;
+    height: 36px;
+    padding: 0 8px;
+    border-radius: 9px;
+    color: #ffffff !important;
     text-decoration: none;
     border: none;
     cursor: pointer;
-    margin: 3px;
-    font-size: 12px;
+    margin: 0;
+    font-size: 12.5px;
     font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
     transition: 0.25s;
 }
 
 .action:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     filter: brightness(1.08);
 }
 
@@ -309,32 +336,6 @@ tbody tr:hover {
 
 .delete {
     background: linear-gradient(135deg,#f43f5e,#be123c);
-}
-
-.action-buttons {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    flex-wrap: nowrap;
-    min-width: 285px;
-}
-
-.action-buttons .action {
-    width: 88px;
-    min-width: 88px;
-    padding: 10px 5px;
-    margin: 0;
-    text-align: center;
-    white-space: nowrap;
-    font-size: 12px;
-    border-radius: 9px;
-}
-
-.action-buttons form {
-    margin: 0;
-    padding: 0;
-    display: inline-flex;
 }
 
 .empty {
@@ -487,24 +488,6 @@ tbody tr:hover {
 
 .full-width {
     grid-column: 1 / -1;
-}
-
-/* STUDENT COUNT */
-.student-count {
-    background: linear-gradient(135deg, #5659b8, #7778d7);
-    color: white;
-    padding: 12px 22px;
-    border-radius: 12px;
-    font-size: 15px;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    box-shadow: 0 5px 15px rgba(86, 89, 184, 0.2);
-}
-
-.student-count i {
-    font-size: 18px;
 }
 
 .modal-footer {
@@ -671,11 +654,6 @@ tbody tr:hover {
     .edit-field[style] {
         grid-column: auto !important;
     }
-
-    .add-btn {
-        padding: 11px 15px;
-        font-size: 13px;
-    }
 }
 </style>
 </head>
@@ -746,7 +724,7 @@ tbody tr:hover {
         </li>
 
         <li>
-            <a href="#">
+            <a th:href="@{/admin/timetable}">
                 <i class="fas fa-calendar-days"></i>
                 Timetable
             </a>
@@ -855,6 +833,7 @@ tbody tr:hover {
                                     th:data-birth="${student.birthDate}"
                                     th:data-age="${student.age}"
                                     th:data-birthplace="${student.birthplace}"
+                                    th:data-birthdistrict="${student.birthDistrict}"
                                     th:data-standard="${student.standard}"
                                     th:data-admission="${student.Admission_Date}"
                                     th:data-pen="${student.PEN_No}"
@@ -875,6 +854,7 @@ tbody tr:hover {
                                     th:data-birth="${student.birthDate}"
                                     th:data-age="${student.age}"
                                     th:data-birthplace="${student.birthplace}"
+                                    th:data-birthdistrict="${student.birthDistrict}"
                                     th:data-standard="${student.standard}"
                                     th:data-admission="${student.Admission_Date}"
                                     th:data-pen="${student.PEN_No}"
@@ -889,6 +869,7 @@ tbody tr:hover {
                                   method="post">
 
                                 <input type="hidden"
+                                       th:if="${_csrf != null}"
                                        th:name="${_csrf.parameterName}"
                                        th:value="${_csrf.token}">
 
@@ -942,6 +923,7 @@ tbody tr:hover {
         <h3 class="details-heading">वैयक्तिक माहिती</h3>
 
         <div class="details-grid">
+
             <div class="detail-box">
                 <strong>जन्मतारीख</strong>
                 <span id="viewBirth">-</span>
@@ -958,9 +940,15 @@ tbody tr:hover {
             </div>
 
             <div class="detail-box">
+                <strong>जन्म जिल्हा</strong>
+                <span id="viewBirthDistrict">-</span>
+            </div>
+
+            <div class="detail-box">
                 <strong>आधार क्रमांक</strong>
                 <span id="viewAadhaar">-</span>
             </div>
+
         </div>
 
         <h3 class="details-heading">कौटुंबिक माहिती</h3>
@@ -1034,6 +1022,7 @@ tbody tr:hover {
               enctype="multipart/form-data">
 
             <input type="hidden"
+                   th:if="${_csrf != null}"
                    th:name="${_csrf.parameterName}"
                    th:value="${_csrf.token}">
 
@@ -1042,6 +1031,7 @@ tbody tr:hover {
                 <h3 class="edit-section">वैयक्तिक माहिती</h3>
 
                 <div class="edit-grid">
+
                     <div class="edit-field">
                         <label>विद्यार्थ्याचे नाव</label>
                         <input type="text" name="fullName" id="editName" required>
@@ -1068,9 +1058,17 @@ tbody tr:hover {
                     </div>
 
                     <div class="edit-field">
+                        <label>जन्म जिल्हा</label>
+                        <input type="text"
+                               name="birthDistrict"
+                               id="editBirthDistrict">
+                    </div>
+
+                    <div class="edit-field">
                         <label>आधार क्रमांक</label>
                         <input type="text" name="adharNo" id="editAadhaar">
                     </div>
+
                 </div>
 
                 <h3 class="edit-section">कौटुंबिक माहिती</h3>
@@ -1121,6 +1119,7 @@ tbody tr:hover {
                                accept="image/jpeg,image/png">
                     </div>
                 </div>
+
             </div>
 
             <div class="edit-footer">
@@ -1159,6 +1158,7 @@ function viewStudent(button) {
         document.getElementById("viewBirth").innerText = data.birth || "-";
         document.getElementById("viewAge").innerText = data.age || "-";
         document.getElementById("viewBirthplace").innerText = data.birthplace || "-";
+        document.getElementById("viewBirthDistrict").innerText = data.birthdistrict || "-";
         document.getElementById("viewStandard").innerText = data.standard || "-";
         document.getElementById("viewAdmission").innerText = data.admission || "-";
         document.getElementById("viewPEN").innerText = data.pen || "-";
@@ -1197,16 +1197,13 @@ function closeStudentModal() {
     document.body.style.overflow = "auto";
 }
 
-/* OPEN EDIT POPUP - UPDATED ID HANDLING */
+/* OPEN EDIT POPUP */
 function openEditPopup(button) {
 
     const data = button.dataset;
 
-    console.log("Student ID:", data.id);
-
     if (!data.id || data.id.trim() === "" || data.id === "null") {
         alert("Student ID मिळाली नाही. कृपया पुन्हा प्रयत्न करा.");
-        console.error("Student ID missing:", data);
         return;
     }
 
@@ -1217,6 +1214,7 @@ function openEditPopup(button) {
     document.getElementById("editBirth").value = data.birth || "";
     document.getElementById("editAge").value = data.age || "";
     document.getElementById("editBirthplace").value = data.birthplace || "";
+    document.getElementById("editBirthDistrict").value = data.birthdistrict || "";
     document.getElementById("editStandard").value = data.standard || "";
     document.getElementById("editAdmission").value = data.admission || "";
     document.getElementById("editPEN").value = data.pen || "";

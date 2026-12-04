@@ -12,9 +12,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
-
-/* ================= ORIGINAL FORM CSS ================= */
-
 * {
     margin: 0;
     padding: 0;
@@ -28,8 +25,6 @@ body {
     padding: 35px 20px;
 }
 
-/* ================= DASHBOARD SIDEBAR CSS (SAME) ================= */
-
 :root {
     --navy: #171b3b;
     --navy2: #222750;
@@ -39,6 +34,7 @@ body {
     --white: #fff;
 }
 
+/* SIDEBAR */
 .sidebar {
     width: 265px;
     height: 100vh;
@@ -134,15 +130,11 @@ body {
     margin-top: 30px;
     padding-top: 20px;
     border-top: 1px solid rgba(255,255,255,.12);
-}
-
-.sidebar-logout {
     width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 10px 15px;
-    box-sizing: border-box;
+    padding: 20px 15px 10px;
 }
 
 .sidebar-logout a {
@@ -152,7 +144,6 @@ body {
     justify-content: center;
     gap: 8px;
     padding: 12px;
-    box-sizing: border-box;
     border-radius: 10px;
     text-decoration: none;
     color: #ffaaaa;
@@ -163,25 +154,18 @@ body {
     transition: 0.3s;
 }
 
-.sidebar-logout a i {
-    margin: 0;
-    font-size: 14px;
-}
-
 .sidebar-logout a:hover {
     background: #e94e68;
     color: white;
 }
 
-/* ================= MAIN CONTENT ================= */
-
+/* MAIN CONTENT */
 .main-content {
     margin-left: 265px;
     padding: 27px 32px;
 }
 
-/* ================= TOPBAR ================= */
-
+/* TOPBAR */
 .topbar {
     display: flex;
     justify-content: space-between;
@@ -255,8 +239,7 @@ body {
     cursor: pointer;
 }
 
-/* ================= ORIGINAL FORM DESIGN ================= */
-
+/* FORM DESIGN */
 .container {
     max-width: 900px;
     margin: auto;
@@ -456,8 +439,7 @@ body {
     transform: scale(0.97);
 }
 
-/* ================= RESPONSIVE ================= */
-
+/* RESPONSIVE */
 @media(max-width: 900px) {
     .sidebar {
         left: -265px;
@@ -486,7 +468,6 @@ body {
 }
 
 @media(max-width: 600px) {
-
     body {
         padding: 12px;
     }
@@ -541,14 +522,12 @@ body {
         display: none;
     }
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- ================= SIDEBAR - SAME AS DASHBOARD ================= -->
-
+<!-- SIDEBAR -->
 <div class="sidebar" id="sidebar">
 
     <div class="school-logo">
@@ -562,7 +541,6 @@ body {
     <p class="menu-title">MAIN MENU</p>
 
     <ul>
-
         <li>
             <a th:href="@{/admin/dashboard}">
                 <i class="fas fa-chart-pie"></i>
@@ -584,7 +562,6 @@ body {
             </a>
         </li>
 
-       
         <li>
             <a th:href="@{/academic-years}">
                 <i class="fas fa-school"></i>
@@ -593,10 +570,10 @@ body {
         </li>
 
         <li>
-        <a th:href="@{/admin/leaving-certificate}">
-        <i class="fas fa-file-circle-check"></i>
-        Leaving Certificate
-        </a>
+            <a th:href="@{/admin/leaving-certificate}">
+                <i class="fas fa-file-circle-check"></i>
+                Leaving Certificate
+            </a>
         </li>
 
         <li>
@@ -607,24 +584,21 @@ body {
         </li>
 
         <li>
-            <a href="#">
+            <a th:href="@{/admin/bonafide}">
                 <i class="fas fa-certificate"></i>
                 Bonafide Certificate
             </a>
         </li>
 
         <li>
-            <a href="#">
+           <a th:href="@{/admin/timetable}">
                 <i class="fas fa-calendar-days"></i>
                 Timetable
             </a>
         </li>
-
     </ul>
 
     <p class="menu-title">OTHER</p>
-
-    <p class="menu-title"></p>
 
     <div class="sidebar-logout">
         <a th:href="@{/admin/logout}">
@@ -635,19 +609,12 @@ body {
 
 </div>
 
-<!-- ================= MAIN CONTENT ================= -->
-
+<!-- MAIN CONTENT -->
 <div class="main-content">
-
-    <!-- TOPBAR - SAME AS DASHBOARD -->
-
-  
-
-    <!-- ================= ADMISSION FORM ================= -->
 
     <div class="container">
 
-        <h2 th:text="${student.studentid != 0 ? 'नवीन विद्यार्थी नोंदणी करा.' : 'नवीन विद्यार्थी प्रवेश फॉर्म'}">
+        <h2 th:text="${student.studentid != null and student.studentid != 0 ? 'विद्यार्थी माहिती अपडेट करा' : 'नवीन विद्यार्थी प्रवेश फॉर्म'}">
             नवीन विद्यार्थी प्रवेश फॉर्म
         </h2>
 
@@ -657,18 +624,17 @@ body {
         </p>
 
         <form th:object="${student}"
-             th:action="${student.studentid != null} ? @{/admin/admission/update/{id}(id=${student.studentid})} : @{/admin/admission/save}"
+              th:action="${student.studentid != null and student.studentid != 0} ? @{/admin/admission/update/{id}(id=${student.studentid})} : @{/admin/admission/save}"
               method="post"
               enctype="multipart/form-data">
 
-            <!-- CSRF TOKEN -->
-
-            <input type="hidden"
-                   th:name="${_csrf.parameterName}"
-                   th:value="${_csrf.token}">
+ <!-- CSRF TOKEN -->
+<input type="hidden"
+       th:if="${_csrf != null}"
+       th:name="${_csrf.parameterName}"
+       th:value="${_csrf.token}">
 
             <!-- STUDENT INFORMATION -->
-
             <h3 class="section-title">विद्यार्थ्याची माहिती</h3>
 
             <div class="form-grid">
@@ -703,14 +669,15 @@ body {
                 </div>
 
                 <div class="form-group">
+                    <label>जन्म जिल्हा</label>
+                    <input type="text" th:field="*{birthDistrict}">
+                </div>
+
+                <div class="form-group">
                     <label>इयत्ता / वर्ग</label>
 
                     <select th:field="*{standard}" required>
                         <option value="">वर्ग निवडा</option>
-                        <option value="१ ली">१ ली</option>
-                        <option value="२ री">२ री</option>
-                        <option value="३ री">३ री</option>
-                        <option value="४ थी">४ थी</option>
                         <option value="५ वी">५ वी</option>
                         <option value="६ वी">६ वी</option>
                         <option value="७ वी">७ वी</option>
@@ -745,7 +712,6 @@ body {
             </div>
 
             <!-- PARENT INFORMATION -->
-
             <h3 class="section-title">पालकांची माहिती</h3>
 
             <div class="form-grid">
@@ -763,7 +729,6 @@ body {
             </div>
 
             <!-- ID INFORMATION -->
-
             <h3 class="section-title">ओळखपत्रांची माहिती</h3>
 
             <div class="form-grid">
@@ -786,12 +751,11 @@ body {
             </div>
 
             <!-- BUTTONS -->
-
             <div class="buttons">
 
                 <button type="submit"
                         class="save-btn"
-                        th:text="${student.studentid != 0 ? 'submit करा' : 'प्रवेश नोंदवा'}">
+                        th:text="${student.studentid != null and student.studentid != 0 ? 'माहिती अपडेट करा' : 'प्रवेश नोंदवा'}">
                     प्रवेश नोंदवा
                 </button>
 
@@ -806,8 +770,6 @@ body {
     </div>
 
 </div>
-
-<!-- ================= JAVASCRIPT ================= -->
 
 <script>
 function toggleMenu() {

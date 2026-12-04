@@ -515,14 +515,14 @@ body {
         </li>
 
         <li>
-            <a href="#">
+            <a th:href="@{/admin/bonafide}">
                 <i class="fas fa-certificate"></i>
                 Bonafide Certificate
             </a>
         </li>
 
         <li>
-            <a href="#">
+            <a th:href="@{/admin/timetable}">
                 <i class="fas fa-calendar-days"></i>
                 Timetable
             </a>
@@ -588,6 +588,7 @@ body {
             <!-- CSRF TOKEN -->
 
             <input type="hidden"
+                   th:if="${_csrf != null}"
                    th:name="${_csrf.parameterName}"
                    th:value="${_csrf.token}">
 

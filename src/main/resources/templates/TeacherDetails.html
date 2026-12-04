@@ -744,24 +744,14 @@ body {
         <p class="menu-title">MAIN MENU</p>
 
         <ul>
-            <li>
-                <a th:href="@{/admin/dashboard}">
-                    <i class="fas fa-chart-pie"></i>
-                    Dashboard
-                </a>
-            </li>
-
-             <li><a href="#"><i class="fas fa-user-plus"></i>Admissions</a></li>
-        <li><a th:href="@{/admin/teachers}">
-    <i class="fas fa-chalkboard-teacher"></i>
-    Teachers
-</a></li>
-        <li><a href="#"><i class="fas fa-id-card"></i> ID Management</a></li>
-        <li><a href="#"><i class="fas fa-school"></i>Classes</a></li>
-        <li><a href="#"><i class="fas fa-file-circle-check"></i>Leaving Certificate</a></li>
+           <li><a th:href="@{/admin/dashboard}"><i class="fas fa-chart-pie"></i>Dashboard</a></li>
+        <li><a th:href="@{/admin/admission}"><i class="fas fa-user-plus"></i>Admissions</a></li>
+        <li><a th:href="@{/admin/teachers}" class="active"><i class="fas fa-chalkboard-teacher"></i>Teachers</a></li>
+        <li><a th:href="@{/academic-years}"><i class="fas fa-school"></i>Classes</a></li>
+        <li><a th:href="@{/admin/leaving-certificate}"><i class="fas fa-file-circle-check"></i>Leaving Certificate</a></li>
         <li><a th:href="@{/fees}"><i class="fas fa-wallet"></i>Fees Management</a></li>
-        <li><a href="#"><i class="fas fa-certificate"></i>Bonafide Certificate</a></li>
-        <li><a href="#"><i class="fas fa-calendar-days"></i>Timetable</a></li>
+        <li><a th:href="@{/admin/bonafide}"><i class="fas fa-certificate"></i>Bonafide Certificate</a></li>
+        <li><a th:href="@{/admin/timetable}"><i class="fas fa-calendar-days"></i>Timetable</a></li>
     </ul>
 
     <p class="menu-title">OTHER</p>
